@@ -22,6 +22,9 @@ JOSMプラグインの開発方法は「[https://josm.openstreetmap.de/wiki/Deve
 週末プログラマー向けだが最低限は必要。
 
 * `Java`プログラミングができること。(`JOSM`は`java`で書かれている)
+  * インストール `OpenJDK 1.8` : JOSMは `java 1.8`以降で動作するように作らないといけないから、
+  * インストール `OpenJDK 11` JOSMプラグインの部分は `java 11` でないとコンパイルできないものが混じっているので...
+  > `OpenJDK 1.8`と`OpenJDK 11`の両方ともインストールしてくれ
 
 その他、下記の知識があることを前提にして記載する。
 
@@ -33,7 +36,6 @@ JOSMプラグインの開発方法は「[https://josm.openstreetmap.de/wiki/Deve
   > わたしはJOSMのために10年以上愛用してきた *netbeans* から *eclipse* に転んだ...
 
 * その他、下記をインストールしておいてくれ
-  * `OpenJDK 1.8`と`OpenJDK 11` 両方ともインストール
   * `svn`
   * `git`
 
