@@ -4,6 +4,19 @@ OSMのエディタとして古くから利用されている[JOSM](https://wiki.
 
 ここでは、[JOSMプラグイン](https://josm.openstreetmap.de/wiki/Ja%3APlugins)の開発環境の準備手順を記録します。
 
+JOSMプラグインの開発方法は「[https://josm.openstreetmap.de/wiki/DevelopersGuide/DevelopingPlugins](https://josm.openstreetmap.de/wiki/DevelopersGuide/DevelopingPlugins)」に記載されています。<br/>以上
+
+だがしかし、「DevelopingPlugins」にはてこづらされた。
+
+* 英語で書かれている
+* のっけから svn でつまづく
+* ant が懐かしすぎる
+* 結局 JOSMプラグイン のプロジェクトはどこにつくるの？
+
+と、JOSMプラグイン開発に着手するまでの手順が難しすぎる。(週末プログラマーの私は２ヶ月かかった)
+
+ということで これからJOSMプラグイン開発を始めようとする人や、開発再開する人に向けて 2021年度版の開発手順の記録を示す。
+
 ## 1. JOSM 環境
 
 ### (1) JOSM環境取得
