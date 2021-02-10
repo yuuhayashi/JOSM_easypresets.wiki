@@ -1,5 +1,9 @@
 # JOSMプラグイン開発環境を準備する
 
+OSMのエディタとして古くから利用されている[JOSM](https://wiki.openstreetmap.org/wiki/JA:JOSM)にはJOSMの機能を強化する[JOSMプラグイン](https://josm.openstreetmap.de/wiki/Ja%3APlugins)というものがあります。
+
+ここでは、[JOSMプラグイン](https://josm.openstreetmap.de/wiki/Ja%3APlugins)の開発環境の準備手順を記録します。
+
 ## 1. JOSM 環境
 
 ### (1) JOSM環境取得
