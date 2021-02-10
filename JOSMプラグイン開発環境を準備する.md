@@ -19,18 +19,23 @@ JOSMプラグインの開発方法は「[https://josm.openstreetmap.de/wiki/Deve
 
 ## 0. 前提条件
 
-週末プログラマー向けだが最低限
+週末プログラマー向けだが最低限は必要。
 
 * `Java`プログラミングができること。(`JOSM`は`java`で書かれている)
-
-は必要。
 
 その他、下記の知識があることを前提にして記載する。
 
 * 開発マシンのOSは 「Linux mint 19 (Ubuntu 18.04 bionic)」
-** JOSMに限らず、OSMの世界はLinuxが標準だ、同じUNIX系の *MacOS* でも問題はないが、*Windows*での開発はおすすめしない
+  > JOSMに限らず、OSMの世界はLinuxが標準だ、同じUNIX系の *MacOS* でも問題はないが、*Windows*での開発はおすすめしない
+
 * IDEには *Eclipse* を使うぞ
-** わたしはJOSMのために10年以上愛用してきた *netbeans* から *eclipse* に転んだ...
+  * `eclipse IDE 2020-12`
+  > わたしはJOSMのために10年以上愛用してきた *netbeans* から *eclipse* に転んだ...
+
+* その他、下記をインストールしておいてくれ
+  * `OpenJDK 1.8`と`OpenJDK 11` 両方ともインストール
+  * `svn`
+  * `git`
 
 ## 1. JOSM 環境
 
@@ -90,7 +95,7 @@ $ ant
 
 ## 4. Eclipseでの開発
 
-* Eclipse IDE 2020-06
+* Eclipse IDE 2020-12
 
 
 ### (1) [JOSM]プロジェクトの作成
