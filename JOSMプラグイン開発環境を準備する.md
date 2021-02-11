@@ -41,16 +41,24 @@ JOSMプラグインの開発方法は「[https://josm.openstreetmap.de/wiki/Deve
 
 ## 1. JOSM 環境
 
+まずは、JOSMプラグインが動作する基礎部分をつくる。
+
+JOSMのバイナリじゃだめなんだ。ソースからビルドするよ
+
 ### (1) JOSM環境取得
 
-JOSMのソースを取得する。
+JOSMのソースを取得する。JOSMのソースは`svn(Subversion)`で配信されている。
+
+`svn`の知識は必要ありません。下記のコマンドをそのまま実行するだけ。
 
 ```
 $ cd ~/workspace
 $ svn co https://josm.openstreetmap.de/osmsvn/applications/editors/josm
 ```
 
+* フォルダ`~/workspace/josm` が作成される。
 `~/workspace/josm`が作成される
+
 
 ### (2) JOSM更新
 
@@ -59,7 +67,7 @@ $ svn co https://josm.openstreetmap.de/osmsvn/applications/editors/josm
 ```
 $ cd ~/workspace/josm
 $ svn update
-```　
+```
 
 ### (3) JOSMのビルド
 
@@ -67,8 +75,8 @@ $ svn update
 
 JOSMは`Java 1.8`以降に対応させなければならないので java1.8でコンパイルします。
 
-`sudo update-alternatives --config java`
-`sudo update-alternatives --config javac`
+* `sudo update-alternatives --config java`
+* `sudo update-alternatives --config javac`
 
 ```
 * 3            /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java        1081      手動モード
