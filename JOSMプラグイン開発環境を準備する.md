@@ -159,6 +159,8 @@ Eclipseを起動する前に Javaのバージョンを戻す
 * プロジェクト「josm」の「build.xml」を右クリック
   * → [実行(R)]
     * [Antビルド]
+    ![screen 1](screen/JOSM_wiki_001.png)
+
 
 ## 3. Eclipseによる JOSMプラグイン開発環境環境
 
