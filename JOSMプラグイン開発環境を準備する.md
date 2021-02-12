@@ -31,13 +31,19 @@ JOSMプラグインの開発方法は「[https://josm.openstreetmap.de/wiki/Deve
 * 開発マシンのOSは 「Linux mint 19 (Ubuntu 18.04 bionic)」
   > JOSMに限らず、OSMの世界はLinuxが標準だ、同じUNIX系の *MacOS* でも問題はないが、*Windows*での開発はおすすめしない
 
+* プロジェクトはホームディレクトリの下に「`workspace`」が作成されているものとして説明する。「`workspace`」が作成されていない場合には作っておいてくれ。
+  * `$ mkdir ~/workspace`
+
 * IDEには *Eclipse* を使うぞ
-  * `eclipse IDE 2020-12`
+  * `eclipse IDE`
+    * 「Eclipse」は各自でインストールしておいてくれ
   > わたしはJOSMのために10年以上愛用してきた *netbeans* から *eclipse* に転んだ...
 
 * その他、下記をインストールしておいてくれ
-  * `svn`
-  * `git`
+  * 「`svn`」
+    * `# apt install svn` <ー 確かこんな感じ、svnクライアントだけでOK
+  * 「`git`」
+    * `# apt install git`
 
 ## 1. JOSM 環境
 
@@ -53,6 +59,7 @@ JOSMのソースを取得する。JOSMのソースは`svn(Subversion)`で配信�
 
 ```
 $ cd ~/workspace
+
 $ svn co https://josm.openstreetmap.de/osmsvn/applications/editors/josm
 ```
 
@@ -66,6 +73,7 @@ $ svn co https://josm.openstreetmap.de/osmsvn/applications/editors/josm
 
 ```
 $ cd ~/workspace/josm
+
 $ svn update
 ```
 
@@ -78,14 +86,15 @@ JOSMは`Java 1.8`以降に対応させなければならないので java1.8で�
 * `sudo update-alternatives --config java`
 * `sudo update-alternatives --config javac`
 
-```
-* 3            /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java        1081      手動モード
-```
+  ```
+  * 3    /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java    1081  手動モード
+  ```
 
 #### (3-2) Josm/coreをビルドする
 
 ```
 $ cd ~/workspace/josm/core
+
 $ ant
 ```
 
@@ -97,16 +106,16 @@ $ ant
 `sudo update-alternatives --config java`
 `sudo update-alternatives --config javac`
 
-```
-* 2            /usr/lib/jvm/java-11-openjdk-amd64/bin/java        1111      手動モード
-```
+  ```
+  * 2        /usr/lib/jvm/java-11-openjdk-amd64/bin/java    1111  手動モード
+  ```
 
 
+## 3. Eclipseでの開発
 
-## 4. Eclipseでの開発
+JOSMの公式Wikiには「Eclipse」での開発方法が記載されているので、ここでも素直に「Eclipse」を使う。なお、スクリーンショットの記述が英語版だったり日本語版だったりするが気にしないでくれ。とにかく様々な方法を試した結果に行き着いた記録なのでだ。
 
 * Eclipse IDE 2020-12
-
 
 ### (1) [JOSM]プロジェクトの作成
 
