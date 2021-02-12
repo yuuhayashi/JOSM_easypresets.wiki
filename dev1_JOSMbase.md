@@ -1,25 +1,13 @@
-# JOSMプラグイン開発環境を準備する
+# ベースJOSMの準備する
 
-OSMのエディタとして古くから利用されている[JOSM](https://wiki.openstreetmap.org/wiki/JA:JOSM)にはJOSMの機能を強化する[JOSMプラグイン](https://josm.openstreetmap.de/wiki/Ja%3APlugins)というものがあります。
+これから*JOSMプラグイン*開発を始めようとする人や、開発再開する人に向けて 2021年度版の開発手順の記録を示す。
 
-ここでは、[JOSMプラグイン](https://josm.openstreetmap.de/wiki/Ja%3APlugins)の開発環境の準備手順を記録します。
+まずはじめに、JOSMプラグインが動作する「ベースJOSM」をビルドする。
 
-JOSMプラグインの開発方法は「[https://josm.openstreetmap.de/wiki/DevelopersGuide/DevelopingPlugins](https://josm.openstreetmap.de/wiki/DevelopersGuide/DevelopingPlugins)」に記載されています。<br/>以上
+![コンポーネント図](screen/dev1_001.png)<br/>[pu](screen/dev1.pu)
 
-だがしかし、「DevelopingPlugins」にはてこづらされた。
 
-* 英語で書かれている
-* のっけから `svn` でつまづく
-* `ant`が懐かしすぎる
-* 結局 *JOSMプラグイン*のプロジェクトはどこにつくるの？
-
-と、*JOSMプラグイン*開発に着手するまでの手順が難しすぎる。(週末プログラマーの私は２ヶ月かかった)
-
-ということで これから*JOSMプラグイン*開発を始めようとする人や、開発再開する人に向けて 2021年度版の開発手順の記録を示す。
-
-## 0. 前提条件
-
-週末プログラマー程度の知識で十分。
+## 事前準備
 
 * `Java`プログラミングができること。(`JOSM`は`java`で書かれている)
   * インストール `OpenJDK 1.8` : JOSMは `java 1.8`以降で動作するように作らないといけないから、
@@ -164,4 +152,4 @@ Eclipseを起動する前に Javaのバージョンを戻す
 
 ## 3. Eclipseによる JOSMプラグイン開発環境環境
 
-いよいよプラグインの開発環境にとりかかる
+[次回、いよいよプラグインの開発環境](dev2_既存easypresets)にとりかかる

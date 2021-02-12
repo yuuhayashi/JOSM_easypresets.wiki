@@ -1,0 +1,23 @@
+@startuml
+cloud "josm.openstreetmap.de" as repository {
+}
+
+node {
+  folder "~/workspace" {
+    folder josm {
+      folder "core/dist" {
+        artifact "josm-custom.jar" as jar {
+        }
+      }
+      file "build.xml" as build {
+      }
+      build -- ant
+      ant -> jar
+    }
+  }
+  [java8]
+
+  repository -- svn
+  svn -> josm
+}
+@enduml
