@@ -64,7 +64,6 @@ $ svn co https://josm.openstreetmap.de/osmsvn/applications/editors/josm
 ```
 
 * フォルダ`~/workspace/josm` が作成される。
-`~/workspace/josm`が作成される
 
 
 ### (2) JOSM更新
@@ -78,6 +77,8 @@ $ svn update
 ```
 
 ### (3) JOSMのビルド
+
+ここで取得した`JOSM`をIDEを使わずにコマンドラインから手動でビルドします。
 
 #### (3-1) Javaのバージョンを `JDK1.8` に切り替える
 
@@ -96,26 +97,30 @@ JOSMは`Java 1.8`以降に対応させなければならないので java1.8で�
 $ cd ~/workspace/josm/core
 
 $ ant
+　：
+BUILD SUCCESSFUL
+Total time: 14 seconds
 ```
 
+`BUILD SUCCESSFUL`が表示されれば成功だ
 
-## 2. EasyPresets 環境
+## 2. Eclipseによる JOSMプラグイン開発環境環境
 
-###  (0)Javaのバージョンを `OpenJDK 11` に切り替える
+ベースとなる`JOSM`をビルドしたらいよいよプラグインの開発環境にとりかかる
 
-`sudo update-alternatives --config java`
-`sudo update-alternatives --config javac`
+JOSMの公式Wikiには「Eclipse」での開発方法が記載されているので、ここでも素直に「Eclipse」を使う。なお、スクリーンショットの記述が英語版だったり日本語版だったりするが気にしないでくれ。とにかく様々な方法を試した結果に行き着いた記録なのでだ。
+
+Eclipseを起動する前に Javaのバージョンを戻す
+
+* `sudo update-alternatives --config java`
+* `sudo update-alternatives --config javac`
 
   ```
   * 2        /usr/lib/jvm/java-11-openjdk-amd64/bin/java    1111  手動モード
   ```
 
-
-## 3. Eclipseでの開発
-
-JOSMの公式Wikiには「Eclipse」での開発方法が記載されているので、ここでも素直に「Eclipse」を使う。なお、スクリーンショットの記述が英語版だったり日本語版だったりするが気にしないでくれ。とにかく様々な方法を試した結果に行き着いた記録なのでだ。
-
 * Eclipse IDE 2020-12
+  * `Eclipse`を起動する
 
 ### (1) [JOSM]プロジェクトの作成
 
@@ -123,33 +128,34 @@ JOSMの公式Wikiには「Eclipse」での開発方法が記載されている�
 
   - Eclipse -> [File] -> [Project...] -> [Java Project from Existing Ant Buildfile]
 
-- Ant buildfile: [~/workspace/josm/core/build.xml]
+- Ant buildfile: [`~/workspace/josm/core/build.xml`]
 
-- project"josm" -> properties
+- project"josm" -> `properties`
 
-• Resource: ロケーション:	~/workspace/josm
-• ビルダー: 新規 antビルダー
-∘ メイン
-‣ ビルドファイル　　${workspace_loc:/JOSM/build.xml}
-∘ JRE
-‣ Runtime JRE:   "java-8-openjdk-amd64"
-• Java Build Path:
-∘ Libraries
-‣ JARs and class folders on the build path:   "JRE System Library [java-11-openjdk-amd64]"
-‣ JUnit5
-‣ Add External JARs...
-• `josm/core/dist/josm-custom.jar`
-‣ Add External JARs...
-• Persisted container[org.apache.ivyde.eclipse.cpcontainer.IVYDE_CONTAINER/?project=JOSM&ivyXmlPath=ivy.xml&confs=*&ivySettingsPath=ivysettings.xml&loadSettingsOnDemand=false&ivyUserDir=&propertyFiles=]
-• Java コンパイラー
-∘ プロジェクト固有の設定を可能にする: [ON]
-∘ コンパイラー準拠レベル:  [1.8]
-∘ デフォルトの準拠設定の使用　[OFF]
-∘ 生成された .class ファイルの互換性　[1.8]
-∘ ソースの互換性　[1.8]
+* Resource: 
+  * ロケーション:	`~/workspace/josm`
+* ビルダー: 新規 antビルダー
+  * メイン
+    * ビルドファイル　　`${workspace_loc:/JOSM/build.xml}`
+  * JRE
+    * Runtime JRE:   `java-8-openjdk-amd64`
+* Java Build Path:
+  * Libraries
+    * JARs and class folders on the build path:   "JRE System Library [java-11-openjdk-amd64]"
+    * JUnit5
+    * Add External JARs...
+* `josm/core/dist/josm-custom.jar`
+  * Add External JARs...
+* Persisted container[org.apache.ivyde.eclipse.cpcontainer.IVYDE_CONTAINER/?project=JOSM&ivyXmlPath=ivy.xml&confs=*&ivySettingsPath=ivysettings.xml&loadSettingsOnDemand=false&ivyUserDir=&propertyFiles=]
+* Java コンパイラー
+  * プロジェクト固有の設定を可能にする: [`ON`]
+  * コンパイラー準拠レベル:  [`1.8`]
+  * デフォルトの準拠設定の使用　[`OFF`]
+  * 生成された .class ファイルの互換性　[`1.8`]
+  * ソースの互換性　[`1.8`]
 
 ### (2) [JOSM]プロジェクトのビルド
 
-• プロジェクト「josm」の「build.xml」を右クリック
-∘ →[実行(R)]
-‣ [Antビルド]
+* プロジェクト「josm」の「build.xml」を右クリック
+  * → [実行(R)]
+    * [Antビルド]
