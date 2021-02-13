@@ -155,7 +155,9 @@ Eclipseを起動する前に Javaのバージョンを戻す
 
 (1) [プロジェクト「JOSM」を右クリック → 「実行(R)」 → 「Javaアプリケーション」](screen/dev1_004.png)
 
-  ![MainApplication](screen/dev1_005.png)
+(2) [「MainApplication - org.openstreetmap.josm.gui」を選択](screen/dev1_005.png)
+
+(3) JOSMが起動するまでケッコウ時間がかかります。（１分ぐらい）
 
   ![MainApplication](screen/dev1_002.png)
 
