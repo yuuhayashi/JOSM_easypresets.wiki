@@ -9,29 +9,28 @@
 
 ## 事前準備
 
-* `Java`プログラミングができること。(`JOSM`は`java`で書かれている)
-  * インストール `OpenJDK 1.8` : JOSMは `java 1.8`以降で動作するように作らないといけないから、
-  * インストール `OpenJDK 11` JOSMプラグインの部分は `java 11` でないとコンパイルできないものが混じっているので...
-  > `OpenJDK 1.8`と`OpenJDK 11`の両方ともインストールしてくれ
-
-その他、下記の知識があることを前提にして記載する。
-
 * 開発マシンのOSは 「Linux mint 19 (Ubuntu 18.04 bionic)」
   > JOSMに限らず、OSMの世界はLinuxが標準だ、同じUNIX系の *MacOS* でも問題はないが、*Windows*での開発はおすすめしない
 
 * プロジェクトはホームディレクトリの下に「`workspace`」が作成されているものとして説明する。「`workspace`」が作成されていない場合には作っておいてくれ。
   * `$ mkdir ~/workspace`
 
+* `Java`のインストール (`JOSM`は`java`で書かれている)
+  * インストール `OpenJDK 1.8` : JOSMは `java 1.8`以降で動作するように作らないといけないから、
+  * インストール `OpenJDK 11` JOSMプラグインの部分は `java 11` でないとコンパイルできないものが混じっているので...
+  > `OpenJDK 1.8`と`OpenJDK 11`の両方ともインストールしてくれ
+
 * IDEには *Eclipse* を使うぞ
   * `eclipse IDE`
     * 「Eclipse」は各自でインストールしておいてくれ
   > わたしはJOSMのために10年以上愛用してきた *netbeans* から *eclipse* に転んだ...
 
-* その他、下記をインストールしておいてくれ
+* その他、下記もインストールしておいてくれ
   * 「`svn`」
     * `# apt install svn` <ー 確かこんな感じ、svnクライアントだけでOK
   * 「`git`」
     * `# apt install git`
+
 
 ## 1. JOSM 環境
 
@@ -146,7 +145,7 @@ Eclipseを起動する前に Javaのバージョンを戻す
 
 * プロジェクト「josm」の「build.xml」を右クリック
   * → [実行(R)]
-    * [Antビルド]
+    * [Antビルド](screen/dev1_002.png)
     ![screen 1](screen/JOSM_wiki_001.png)
 
 
