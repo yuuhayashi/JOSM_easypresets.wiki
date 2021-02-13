@@ -149,6 +149,17 @@ Eclipseを起動する前に Javaのバージョンを戻す
     ![screen 1](screen/JOSM_wiki_001.png)
 
 
-## 3. Eclipseによる JOSMプラグイン開発環境環境
+## 3. Eclipseから「JOSM」を起動する
+
+「JOSM」のビルドに成功したら、Eclipseから「JOSM」を起動してみます
+
+(1) [プロジェクト「JOSM」を右クリック → 「実行(R)」 → 「Javaアプリケーション」](screen/dev1_004.png)
+
+  ![MainApplication](screen/dev1_005.png)
+
+  ![MainApplication](screen/dev1_002.png)
+
+
+## Next
 
 [次回、いよいよプラグインの開発環境](dev2_既存easypresets)にとりかかる
