@@ -1,8 +1,12 @@
 # 既存JOSMプラグインを動かしてみる
 
-[前回](step1_JOSMbase)からの続き
+[前回](step1_JOSMbase)からの続き、
 
-## 5. [easypresets]プロジェクトの作成
+[前回](step1_JOSMbase)は、「JOSM」を「Eclipse IDE」から実行させるところまでできた。
+
+今回は、「JOSMプラグイン」を「デバッグモード」で実行する。
+
+## 既存JOSMプラグインの取得[easypresets]プロジェクトの作成
 
 [josm/plugins/easypresets]は現行の[easypresets]
 
