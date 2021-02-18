@@ -22,6 +22,6 @@ JOSMプラグインの開発方法は「[https://josm.openstreetmap.de/wiki/Deve
 
 ## JOSMプラグイン開発への道
 
-* 1. [ベースJOSMの準備](dev1_JOSMbase)
+* 1. [ベースJOSMの準備](step1_JOSMbase)
 
-* 2. [既存「easypresets」の準備](dev2_既存easypresets)
+* 2. [既存プラグインを動かしてみる](step2_既存JOSMプラグイン)
