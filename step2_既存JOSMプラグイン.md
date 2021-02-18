@@ -1,6 +1,6 @@
-# JOSMプラグイン開発環境を準備する
+# 既存JOSMプラグインを動かしてみる
 
-[前回](dev1_JOSMbase)からの続き
+[前回](step1_JOSMbase)からの続き
 
 ## 5. [easypresets]プロジェクトの作成
 
