@@ -131,7 +131,7 @@ Eclipseを起動する前に Javaのバージョンを戻す
     - エラー[`Reference runtime.path not found.`]が発生するが、後ほど対処するので無視して先に進める
     - [`OK`]
 
-- プロジェクト[`JOSM`]が作成されます
+- プロジェクト[`JOSM`]が作成されます<br/>
   ![step1 010](screen/step1_010.png)
 
 ### (2) [JOSM]プロジェクトの設定変更
@@ -139,32 +139,22 @@ Eclipseを起動する前に Javaのバージョンを戻す
 作成されたプロジェクト[`josm`]の設定を手作業で修正していきます
 
 - プロジェクト[`josm`]を`右クリック` -> [`プロパティ(R)`]
-
   - Ant buildfile: [`~/workspace/josm/core/build.xml`]
-
   - project"josm" -> `properties`
-
-* Resource: 
-  * ロケーション:	`~/workspace/josm`
-  
-* ビルダー: 新規 antビルダー
-
-  - [構成の編集]
-  
-    * タブ[メイン]<br/>
+- [`Resource`]:
+  - [`ロケーション`]:	[`~/workspace/josm`]
+- [`ビルダー`]: [`新規 antビルダー`]
+  - [`構成の編集`]
+    - タブ[`メイン`]<br/>
       ![step1 012main](screen/step1_012main.png)
-      
-      * 'ビルドファイル(L):'　　[`${workspace_loc:/JOSM/build.xml}`]
-      
-    * タブ[JRE]<br/>
+      - [`ビルドファイル(L)`]:　[`${workspace_loc:/JOSM/build.xml}`]
+    - タブ[`JRE`]<br/>
       ![step1 012jre](screen/step1_012jre.png)
-      
-      * '`Runtime JRE` / `ランタイムJRE`':   別のJRE(P): [`java-8-openjdk-amd64`]
+      - '`Runtime JRE` / `ランタイムJRE`':   別のJRE(P): [`java-8-openjdk-amd64`]
 
-- [`Java Build Path` / `Javaのビルドパス`]<br/>
+- [`Java Build Path` / `Javaのビルドパス`]
+  - [`Libraries` / `ライブラリー(L)`]<br/>
     ![step1_013lib](screen/step1_013lib.png)
-
-  - [`Libraries` / `ライブラリー(L)`]  
     - [`JARの追加(J)...`]: 　[`josm/core/dist/josm-custom.jar`]
     - [`ライブラリの追加(l)...`]:  [`JRE System Library [java-11-openjdk-amd64]`]
     - [`ライブラリの追加(l)...`]:  [`JUnit5`]
