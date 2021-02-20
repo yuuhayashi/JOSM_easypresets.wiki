@@ -163,21 +163,25 @@ Eclipseを起動する前に Javaのバージョンを戻す
 
 * Java Build Path:
 
-  * Libraries
+  * Libraries<br/>
+    ![step1_013lib](screen/step1_013lib.png)
   
-    * JARs and class folders on the build path:   "JRE System Library [java-11-openjdk-amd64]"
-    * JUnit5
-    * Add External JARs...
-    
-* `josm/core/dist/josm-custom.jar`
-  * Add External JARs...
-* Persisted container[org.apache.ivyde.eclipse.cpcontainer.IVYDE_CONTAINER/?project=JOSM&ivyXmlPath=ivy.xml&confs=*&ivySettingsPath=ivysettings.xml&loadSettingsOnDemand=false&ivyUserDir=&propertyFiles=]
-* Java コンパイラー
-  * プロジェクト固有の設定を可能にする: [`ON`]
-  * コンパイラー準拠レベル:  [`1.8`]
-  * デフォルトの準拠設定の使用　[`OFF`]
-  * 生成された .class ファイルの互換性　[`1.8`]
-  * ソースの互換性　[`1.8`]
+    * [`JARの追加(J)...`]: 　[`josm/core/dist/josm-custom.jar`]
+
+    * [`ライブラリの追加(l)...`]:  [`JRE System Library [java-11-openjdk-amd64]`]
+
+    * [`ライブラリの追加(l)...`]:  [`JUnit5`]
+
+    * [???]: [`Persisted container[org.apache.ivyde.eclipse.cpcontainer.IVYDE_CONTAINER/?project=JOSM&ivyXmlPath=ivy.xml&confs=*&ivySettingsPath=ivysettings.xml&loadSettingsOnDemand=false&ivyUserDir=&propertyFiles=]`]
+
+* Java コンパイラー<br/>
+  ![step1_013cmp](screen/step1_013cmp.png)
+
+  * [`プロジェクト固有の設定を可能にする`]: [`ON`]
+  * [`コンパイラー準拠レベル`]:  [`1.8`]
+  * [`デフォルトの準拠設定の使用`]:　[`OFF`]
+    * [`生成された .class ファイルの互換性`]:  [`1.8`]
+    * [`ソースの互換性`]:　[`1.8`]
 
 ### (3) [JOSM]プロジェクトのビルド
 
