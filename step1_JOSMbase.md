@@ -111,19 +111,25 @@ Eclipseを起動する前に Javaのバージョンを戻す
 
 ### (1) [JOSM]プロジェクトの作成
 
-- `~/workspace/jsom/core/build.xml` を antプロジェクトとしてインポートする。<br/>
+- 「`~/workspace/jsom/core/build.xml`」 を antプロジェクトとしてインポートする。<br/>
   ![step1 006](screen/step1_006.png)
-  - Eclipse メニュー -> [File(F)] -> [新規(N)] -> [その他(O)...]
-    - 'ウィザードを選択'<br/>
-        ![step1 007](screen/step1_007.png)
-      - [Java Project from Existing Ant Buildfile / 既存 Ant ビルドファイルからの Java プロジェクト]
-      - [次へ]
-    - 'Ant ビルドファイルからの Java プロジェクト作成'<br/>
-        ![step1 008](screen/step1_008.png)
-      - 'Antビルドファイル(A)': `~/workspace/josm/core/build.xml`
-      - 'プロジェクトの定義に使用するJavac宣言を選択(S)': `< >ターゲット"compile"に"javac"タスクが見つかりました`
-      - [完了]
+  - Eclipse メニュー -> [`File(F)`] -> [`新規(N)`] -> [`その他(O)...`]
+  
+  - 'ウィザードを選択'<br/>
+    ![step1 007](screen/step1_007.png)
+    - [`Java Project from Existing Ant Buildfile` / `既存 Ant ビルドファイルからの Java プロジェクト`]
+    - [`次へ >`]
+    
+  - 'Ant ビルドファイルからの Java プロジェクト作成'<br/>
+    ![step1 008](screen/step1_008.png)
+    - 'Antビルドファイル(A)': [`~/workspace/josm/core/build.xml`]
+    - 'プロジェクトの定義に使用するJavac宣言を選択(S)': [`< >ターゲット"compile"に"javac"タスクが見つかりました`]
+    - [`完了`]
 
+  - 'プロジェクト作成でエラーが発生しました'<br/>
+    ![step1 009](screen/step1_009err.png)
+    - エラー[`Reference runtime.path not found.`]が発生するが、後ほど対処するので無視して先に進める
+    - [`OK`]
 
 - Ant buildfile: [`~/workspace/josm/core/build.xml`]
 
