@@ -131,9 +131,18 @@ Eclipseを起動する前に Javaのバージョンを戻す
     - エラー[`Reference runtime.path not found.`]が発生するが、後ほど対処するので無視して先に進める
     - [`OK`]
 
-- Ant buildfile: [`~/workspace/josm/core/build.xml`]
+- プロジェクト[`JOSM`]が作成されます
+  ![step1 010](screen/step1_010.png)
 
-- project"josm" -> `properties`
+### (2) [JOSM]プロジェクトの設定変更
+
+作成されたプロジェクト[`josm`]の設定を手作業で修正していきます
+
+- プロジェクト[`josm`]を`右クリック` -> [`プロパティ(R)`]
+
+  - Ant buildfile: [`~/workspace/josm/core/build.xml`]
+
+  - project"josm" -> `properties`
 
 * Resource: 
   * ロケーション:	`~/workspace/josm`
@@ -157,7 +166,7 @@ Eclipseを起動する前に Javaのバージョンを戻す
   * 生成された .class ファイルの互換性　[`1.8`]
   * ソースの互換性　[`1.8`]
 
-### (2) [JOSM]プロジェクトのビルド
+### (3) [JOSM]プロジェクトのビルド
 
 * プロジェクト「josm」の「build.xml」を右クリック
   * → [実行(R)]
