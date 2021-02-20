@@ -147,10 +147,15 @@ Eclipseを起動する前に Javaのバージョンを戻す
 * Resource: 
   * ロケーション:	`~/workspace/josm`
 * ビルダー: 新規 antビルダー
-  * メイン
-    * ビルドファイル　　`${workspace_loc:/JOSM/build.xml}`
-  * JRE
-    * Runtime JRE:   `java-8-openjdk-amd64`
+
+  - [構成の編集]
+    * タブ[メイン]<br/>
+      ![step1 012main](screen/step1_012main.png)
+      * 'ビルドファイル(L):'　　[`${workspace_loc:/JOSM/build.xml}`]
+    * タブ[JRE]
+      ![step1 012jre](screen/step1_012jre.png)
+      * '`Runtime JRE` / `ランタイムJRE`':   別のJRE(P): [`java-8-openjdk-amd64`]
+
 * Java Build Path:
   * Libraries
     * JARs and class folders on the build path:   "JRE System Library [java-11-openjdk-amd64]"
