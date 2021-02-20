@@ -146,21 +146,29 @@ Eclipseを起動する前に Javaのバージョンを戻す
 
 * Resource: 
   * ロケーション:	`~/workspace/josm`
+  
 * ビルダー: 新規 antビルダー
 
   - [構成の編集]
+  
     * タブ[メイン]<br/>
       ![step1 012main](screen/step1_012main.png)
+      
       * 'ビルドファイル(L):'　　[`${workspace_loc:/JOSM/build.xml}`]
-    * タブ[JRE]
+      
+    * タブ[JRE]<br/>
       ![step1 012jre](screen/step1_012jre.png)
+      
       * '`Runtime JRE` / `ランタイムJRE`':   別のJRE(P): [`java-8-openjdk-amd64`]
 
 * Java Build Path:
+
   * Libraries
+  
     * JARs and class folders on the build path:   "JRE System Library [java-11-openjdk-amd64]"
     * JUnit5
     * Add External JARs...
+    
 * `josm/core/dist/josm-custom.jar`
   * Add External JARs...
 * Persisted container[org.apache.ivyde.eclipse.cpcontainer.IVYDE_CONTAINER/?project=JOSM&ivyXmlPath=ivy.xml&confs=*&ivySettingsPath=ivysettings.xml&loadSettingsOnDemand=false&ivyUserDir=&propertyFiles=]
