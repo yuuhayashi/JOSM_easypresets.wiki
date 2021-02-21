@@ -166,8 +166,7 @@ Eclipseを起動する前に Javaのバージョンを戻す
 
 ### (3) [JOSM]プロジェクトのビルド
 
-* プロジェクト「`josm`」の「`build.xml`」を`右クリック` → [`実行(R)`]<br/>
-  ![Antビルド](screen/dev1_002.png)
+* プロジェクト「`josm`」の「`build.xml`」を`右クリック` → [`実行(R)`]
 
 ![screen 1](screen/JOSM_wiki_001.png)
 
@@ -176,11 +175,11 @@ Eclipseを起動する前に Javaのバージョンを戻す
 
 「`josm`」のビルドに成功したら、Eclipseから「`josm`」を起動してみます
 
-- (1) プロジェクト「`JOSM`」を`右クリック` → 「`実行(R)`」 → 「`Javaアプリケーション`」<br/>![run](screen/dev1_004.png)
+- プロジェクト「`JOSM`」を`右クリック` → 「`実行(R)`」 → 「`Javaアプリケーション`」<br/>![run](screen/dev1_004.png)
 
-- (2) 「`MainApplication - org.openstreetmap.josm.gui`」を選択<br/>![MainApplication](screen/dev1_005.png)
+- 「`MainApplication - org.openstreetmap.josm.gui`」を選択<br/>![MainApplication](screen/dev1_005.png)
 
-- (3) JOSMが起動するまでケッコウ時間がかかります。（１分ぐらい）
+- JOSMが起動するまでケッコウ時間がかかります。（１分ぐらい）
 
   ![MainApplication](screen/dev1_002.png)
 
