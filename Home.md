@@ -8,9 +8,16 @@ OSMのエディタとして古くから利用されている[JOSM](https://wiki.
 
 JOSMプラグインの開発方法は「[https://josm.openstreetmap.de/wiki/DevelopersGuide/DevelopingPlugins](https://josm.openstreetmap.de/wiki/DevelopersGuide/DevelopingPlugins)」に記載されています。<br/>以上
 
-だがしかし、「DevelopingPlugins」にはてこづらされた。
+JOSMの「[JOSMプラグイン開発ガイド](https://josm.openstreetmap.de/wiki/DevelopersGuide/DevelopingPlugins)」では「[テンプレート](https://trac.openstreetmap.org/browser/applications/editors/josm/plugins/00_plugin_dir_template)を示すからこれで開発できるだろ」的な書き方になっています。はっきり言って**敷居が高すぎてやる気がうせる**
 
-* 英語で書かれている
+2017年12月に *救世主現る*
+
+maripoさまの「[JOSMのプラグイン作ろうぜ](https://blog.maripo.org/2017/12/josm-plugin-dev/)」が発表された。
+これでやっと「*ひょっとしたら日本人の俺でもできるんじゃね？*」って気分になってきた。
+
+だがしかし、気分だけではどうにもならず、肝心のプログラミングを開始する前の開発環境の準備段階で「DevelopingPlugins」こづらされた。
+
+* 英語で書かれてる
 * のっけから `svn` でつまづく
 * `ant`が懐かしすぎる
 * 結局 *JOSMプラグイン*のプロジェクトはどこにつくるの？

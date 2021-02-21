@@ -1,0 +1,19 @@
+@startuml
+cloud "JOSM_easypresets" as repository {
+}
+
+node {
+  folder "~/workspace" {
+    package josm {
+      folder "plugins" {
+        folder "easypresets" {
+        }
+      }
+
+	  repository -- git
+	  git -> easypresets
+    }
+  }
+  [java 11]
+}
+@enduml

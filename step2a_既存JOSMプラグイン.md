@@ -1,0 +1,151 @@
+# 既存JOSMプラグインを動かしてみる
+
+[前回](step1_JOSMbase)からの続き、
+
+[前回](step1_JOSMbase)は、「JOSM」を「Eclipse IDE」から実行させるところまでできた。
+
+今回は、「JOSMプラグイン」を「デバッグモード」で実行する。
+
+![UML](screen/dev2_002.png)<br/>[SRC](screen/dev2.pu)
+
+
+## 既存JOSMプラグインの取得[easypresets]プロジェクトの作成
+
+いきなりJOSMのプラグインの開発を開始するのはハードルが高いので、まづは既存のプリセットを動かしてみます。
+
+maripoさまの「[EasyPresets](https://github.com/maripo/JOSM_easypresets)」をサンプルに使わせてもらいます。
+
+
+### (1) プラグインディレクトリを展開する
+
+JOSMをビルドする前にプラグインディレクトリを展開します。
+
+(a) まりぽ様のGithubリポジトリをフォークする
+
+`https://github.com/maripo/JOSM_easypresets` <-- orignal
+
+`https://github.com/yuuhayashi/JOSM_easypresets` <-- fork
+
+(b) forkしたレポジトリをgit clone する
+
+```
+cd ~/workspace/josm/plugins
+git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
+cd easypresets
+git remote add haya4 https://github.com/yuuhayashi/JOSM_easypresets.git
+git remote add maripo https://github.com/maripo/JOSM_easypresets.git
+git gui
+```
+
+### (2) プロジェクト[easypresets]のインポート
+
+• Eclipse -> [ファイル...] -> [ファイルシステムからプロジェクトを開く...]
+∘ インポートソース: [`~/workspace/josm/plugins/easypresets`]
+∘ Ant buildfile: [~/workspace/josm/plugins/easypresets/build.xml]
+∘ プロジェクト名: [easypresets]
+
+- project"Easypresets" -> properties
+
+• Resource: ロケーション:	~/workspace/josm/plugins/easypresets
+• ビルダー
+∘ インポート　「easypresets build.xml」
+‣ メイン
+• ビルドファイル　　${workspace_loc:/easypresets/build.xml}
+• 基底ディレクトリ　${workspace_loc:/easypresets}
+‣ JRE
+• [java-11-openjdk-amd64]
+• Javaのビルドパス
+∘ プロジェクト
+‣ [josm]
+∘ ライブラリー
+‣ JRE システムライブラリー[java-11-openjdk-amd64]
+‣ josm/core/dist/josm-custom.jar
+‣ josm/dist/utilsplugin2.jar
+
+• Java コンパイラー
+∘ プロジェクト固有の設定を可能にする: [ON]
+∘ コンパイラー準拠レベル:  [11]
+∘ デフォルトの準拠設定の使用　[OFF]
+∘ 生成された .class ファイルの互換性　[1.8]
+∘ ソースの互換性　[1.8]
+
+### (#) EasyPreset 言語をビルドする
+
+多言語対応用スクリプトをリポジトリに追加しておきました。
+i18n_start.shを実行すると*.javaからテキスト部分を抜き出して*.poを作ってくれるのでそれを編集してからi18n_deploy.shを実行するという流れです。
+READMEにも追記しておきます。
+https://github.com/maripo/JOSM_easypresets/blob/pr46/i18n_start.sh
+https://github.com/maripo/JOSM_easypresets/blob/pr46/i18n_deploy.sh
+
+• *.javaからテキスト部分を抜き出して*.poを作ってくれる
+
+  ```
+  cd ~/workspace/josm/plugins/easypresets/
+  ./i18n_start.sh 
+  ```
+
+• `~/workspace/josm/plugins/easypresets/i18n/*.po`を作ってくれるのでそれを編集する
+
+`*.lang` を作成
+
+  ```
+  cd ~/workspace/josm/plugins/easypresets/
+  ./i18n_deploy.sh
+  ```
+
+• `~/workspace/josm/plugins/easypresets/i18n/*.po` から
+• `~/workspace/josm/plugins/easypresets/data/*.lang` が作成される
+
+### Pluginをビルド
+
+＊ Javaのバージョンを `OpenJDK 11` に切り替える
+
+`sudo update-alternatives --config java`
+`sudo update-alternatives --config javac`
+
+```
+* 2            /usr/lib/jvm/java-11-openjdk-amd64/bin/javac           1111      手動モード
+```
+
+(1) [easypresets]のビルド（コマンド編）
+
+```
+cd ~/workspace/josm/plugins/easypresets
+ant clean
+ant dist
+cp ~/workspace/josm/dist/easypresets.jar ~/.josm/plugins/
+```
+
+∘ `~/workspace/josm/dist/easypresets.jar`
+∘ `~/.josm/plugins/easypresets.jar`
+
+
+
+(1) [easypresets]のビルド（Eclipse編）
+
+• Eclipse --> パッケージ[easypresets]を右クリック
+∘ [プロジェクトのビルド...]
+‣ `~/workspace/josm/dist/easypresets.jar`
+‣ `~/.josm/plugins/easypresets.jar`
+
+
+### [Easypresets.jar]を配置
+
+```
+cp ~/workspace/josm/dist/EasyPresets.jar ~/.josm/plugins/
+```
+
+---------------------------------
+
+## Eclipse Checkstyle
+
+Eclipse Checkstyleプラグインのインストールと使い方
+	https://itsakura.com/eclipse-checkstyle
+
+
+Class not found `oauth.signpost.OAuthConsumer`.
+
+
+## 3. Eclipseによる JOSMプラグイン開発環境環境
+
+[次回、いよいよプラグインの開発環境](dev2_既存easypresets)にとりかかる

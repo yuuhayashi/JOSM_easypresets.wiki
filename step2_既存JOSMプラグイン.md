@@ -6,38 +6,60 @@
 
 今回は、「JOSMプラグイン」を「デバッグモード」で実行する。
 
+![UML](screen/dev2_002.png)<br/>[SRC](screen/dev2.pu)
+
+
 ## 既存JOSMプラグインの取得[easypresets]プロジェクトの作成
 
-[josm/plugins/easypresets]は現行の[easypresets]
+いきなりJOSMのプラグインの開発を開始するのはハードルが高いので、まづは既存のプリセットを動かしてみます。
+
+maripoさまの「[EasyPresets](https://github.com/maripo/JOSM_easypresets)」をサンプルに使わせてもらいます。
 
 
-### (1) プラグインディレクトリを展開する
+### (1) プラグインのソースコードを取得する
 
-JOSMをビルドする前にプラグインディレクトリを展開します。
+githubにある「[EasyPresets](https://github.com/maripo/JOSM_easypresets)」を取得します。
 
-(a) まりぽ様のGithubリポジトリをフォークする
-
-`https://github.com/maripo/JOSM_easypresets` <-- orignal
-
-`https://github.com/yuuhayashi/JOSM_easypresets` <-- fork
-
-(b) forkしたレポジトリをgit clone する
+何も考えずに、下記コマンドを打つべし
 
 ```
-cd ~/workspace/josm/plugins
-git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
-cd easypresets
-git remote add haya4 https://github.com/yuuhayashi/JOSM_easypresets.git
-git remote add maripo https://github.com/maripo/JOSM_easypresets.git
-git gui
+$ cd ~/workspace/josm/plugins
+
+$ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
 ```
+
+- 「プロジェクト`josm`」の「フォルダ`plugins`」に「フォルダ`easypresets`」が作成されます
+
+	```
+	$ ll ~/workspace/josm/plugins/easypresets
+		合計 124
+		drwxr-xr-x   8 hayashi hayashi  4096  2月 21 11:50 .git/
+		-rwxr-xr-x   1 hayashi hayashi   114  2月 21 11:50 .gitignore*
+		-rwxr-xr-x   1 hayashi hayashi 18092  2月 21 11:50 GPL-v2.0.txt*
+		-rwxr-xr-x   1 hayashi hayashi 35147  2月 21 11:50 GPL-v3.0.txt*
+		-rwxr-xr-x   1 hayashi hayashi   289  2月 21 11:50 README*
+		-rwxr-xr-x   1 hayashi hayashi  4391  2月 21 11:50 README-ja.md*
+		-rwxr-xr-x   1 hayashi hayashi  2717  2月 21 11:50 README.md*
+		-rwxr-xr-x   1 hayashi hayashi  1463  2月 21 11:50 build.xml*
+		drwxr-xr-x   2 hayashi hayashi  4096  2月 21 11:50 data/
+		drwxr-xr-x   3 hayashi hayashi  4096  2月 21 11:50 doc/
+		drwxr-xr-x   2 hayashi hayashi  4096  2月 21 11:50 i18n/
+		-rwxr-xr-x   1 hayashi hayashi   109  2月 21 11:50 i18n_deploy.sh*
+		-rwxr-xr-x   1 hayashi hayashi   351  2月 21 11:50 i18n_start.sh*
+		drwxr-xr-x   2 hayashi hayashi  4096  2月 21 11:50 images/
+		drwxr-xr-x   3 hayashi hayashi  4096  2月 21 11:50 src/
+		drwxr-xr-x   4 hayashi hayashi  4096  2月 21 11:50 test/
+	```
 
 ### (2) プロジェクト[easypresets]のインポート
 
-• Eclipse -> [ファイル...] -> [ファイルシステムからプロジェクトを開く...]
-∘ インポートソース: [`~/workspace/josm/plugins/easypresets`]
-∘ Ant buildfile: [~/workspace/josm/plugins/easypresets/build.xml]
-∘ プロジェクト名: [easypresets]
+'github'から取得した「フォルダ`easypresets`」を'Eclipse IDE'のプロジェクトとして登録します。
+
+- 'Eclipse' -> 「`ファイル...`」 -> [`ファイルシステムからプロジェクトを開く...`]
+
+	∘ インポートソース: [`~/workspace/josm/plugins/easypresets`]
+	∘ Ant buildfile: [~/workspace/josm/plugins/easypresets/build.xml]
+	∘ プロジェクト名: [easypresets]
 
 - project"Easypresets" -> properties
 
