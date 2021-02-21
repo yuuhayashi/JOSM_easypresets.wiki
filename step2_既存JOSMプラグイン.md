@@ -6,7 +6,7 @@
 
 今回は、「JOSMプラグイン」を「デバッグモード」で実行する。
 
-![UML](screen/dev2_002.png)<br/>[SRC](screen/dev2.pu)
+![UML](screen/dev2_001.png)<br/>[SRC](screen/dev2.pu)
 
 
 ## 既存JOSMプラグインの取得[easypresets]プロジェクトの作成
@@ -55,9 +55,14 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
 
 'github'から取得した「フォルダ`easypresets`」を'Eclipse IDE'のプロジェクトとして登録します。
 
-- 'Eclipse' -> 「`ファイル...`」 -> [`ファイルシステムからプロジェクトを開く...`]
+- 'Eclipse' -> 「`ファイル...`」 -> [`ファイルシステムからプロジェクトを開く...`]<br/>
+  ![002](screen/step2_002.png)
+    - インポートソース: [`/home/(user)/workspace/josm/plugins/easypresets`]
+    - [`完了`]
 
-	∘ インポートソース: [`~/workspace/josm/plugins/easypresets`]
+「プロジェクト`josm`」の中に「プロジェクト`easypresets`」が入れ子になって作成されます<br/>
+  ![003](screen/step2_003.png)
+
 	∘ Ant buildfile: [~/workspace/josm/plugins/easypresets/build.xml]
 	∘ プロジェクト名: [easypresets]
 
