@@ -6,7 +6,7 @@
 
 今回は、「JOSMプラグイン」を「デバッグモード」で実行する。
 
-![UML](screen/dev2_002.png)<br/>[SRC](screen/dev2.pu)
+![UML](screen/dev2_001.png)<br/>[SRC](screen/dev2.pu)
 
 
 ## 既存JOSMプラグインの取得[easypresets]プロジェクトの作成
