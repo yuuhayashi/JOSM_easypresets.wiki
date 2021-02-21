@@ -138,36 +138,31 @@ Eclipseを起動する前に Javaのバージョンを戻す
 
 作成されたプロジェクト[`josm`]の設定を手作業で修正していきます
 
-- プロジェクト[`josm`]を`右クリック` -> [`プロパティ(R)`]
-  - 'Ant buildfile': [`~/workspace/josm/core/build.xml`]
-  - project"josm" -> `properties`
-- '`Resource`':
-  - '`ロケーション`':	[`~/workspace/josm`]
-- '`ビルダー`': [`新規 antビルダー`]
-  - [`構成の編集`]
-    - タブ[`メイン`]<br/>
-      ![step1 012main](screen/step1_012main.png)
-      - [`ビルドファイル(L)`]:　[`${workspace_loc:/JOSM/build.xml}`]
-    - タブ[`JRE`]<br/>
-      ![step1 012jre](screen/step1_012jre.png)
-      - '`Runtime JRE` / `ランタイムJRE`':   別のJRE(P): [`java-8-openjdk-amd64`]
-
-- '`Java Build Path` / `Javaのビルドパス`'
-  - '`Libraries` / `ライブラリー(L)`'<br/>
-    ![step1_013lib](screen/step1_013lib.png)
-    - '`JARの追加(J)...`': 　[`josm/core/dist/josm-custom.jar`]
-    - '`ライブラリの追加(l)...`':  [`JRE System Library [java-11-openjdk-amd64]`]
-    - '`ライブラリの追加(l)...`':  [`JUnit5`]
-    - '???': [`Persisted container[org.apache.ivyde.eclipse.cpcontainer.IVYDE_CONTAINER/?project=JOSM&ivyXmlPath=ivy.xml&confs=*&ivySettingsPath=ivysettings.xml&loadSettingsOnDemand=false&ivyUserDir=&propertyFiles=]`] ... (此の設定の意味は理解していません。設定しなくても動きます)
-
-- Java コンパイラー<br/>
-  ![step1_013cmp](screen/step1_013cmp.png)
-
-  - '`プロジェクト固有の設定を可能にする`': [`ON`]
-  - '`コンパイラー準拠レベル`':  [`1.8`]
-  - '`デフォルトの準拠設定の使用`':　[`OFF`]
-    - '`生成された .class ファイルの互換性`':  [`1.8`]
-    - '`ソースの互換性`':　[`1.8`]
+- プロジェクト[`josm`]を`右クリック` -> [`properties` / `プロパティ(R)`]
+  - '`Resource`':
+    - '`ロケーション`':	[`~/workspace/josm`]
+  - '`ビルダー`': [`新規 antビルダー`]
+    - [`構成の編集`]
+      - タブ[`メイン`]<br/>
+        ![step1 012main](screen/step1_012main.png)
+        - '`Ant buildfile` / `ビルドファイル(L)`':　[`${workspace_loc:/josm/core/build.xml}`]
+      - タブ[`JRE`]<br/>
+        ![step1 012jre](screen/step1_012jre.png)
+        - '`Runtime JRE` / `ランタイムJRE`':   別のJRE(P): [`java-8-openjdk-amd64`]
+  - '`Java Build Path` / `Javaのビルドパス`'
+    - '`Libraries` / `ライブラリー(L)`'<br/>
+      ![step1_013lib](screen/step1_013lib.png)
+      - '`JARの追加(J)...`': 　[`josm/core/dist/josm-custom.jar`]
+      - '`ライブラリの追加(l)...`':  [`JRE System Library [java-11-openjdk-amd64]`]
+      - '`ライブラリの追加(l)...`':  [`JUnit5`]
+      - '???': [`Persisted container[org.apache.ivyde.eclipse.cpcontainer.IVYDE_CONTAINER/?project=JOSM&ivyXmlPath=ivy.xml&confs=*&ivySettingsPath=ivysettings.xml&loadSettingsOnDemand=false&ivyUserDir=&propertyFiles=]`] ... (此の設定の意味は理解していません。設定しなくても動きます)
+  - Java コンパイラー<br/>
+    ![step1_013cmp](screen/step1_013cmp.png)
+    - '`プロジェクト固有の設定を可能にする`': [`ON`]
+    - '`コンパイラー準拠レベル`':  [`1.8`]
+    - '`デフォルトの準拠設定の使用`':　[`OFF`]
+      - '`生成された .class ファイルの互換性`':  [`1.8`]
+      - '`ソースの互換性`':　[`1.8`]
 
 ### (3) [JOSM]プロジェクトのビルド
 
