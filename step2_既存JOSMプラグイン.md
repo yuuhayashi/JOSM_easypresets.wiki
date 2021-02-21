@@ -72,7 +72,15 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
 
     - 'ロケーション(L)': [`/home/(user)/workspace/josm/plugins/easypresets`]
 
-  - 'ビルダー'
+  - '`ビルダー`': [`新規 antビルダー`]
+    - [`構成の編集`]
+      - タブ[`メイン`]<br/>
+        ![step2 005main](screen/step2_005main.png)
+        - '名前(N)':　[`Ant ビルダー`]
+        - '`Ant buildfile` / `ビルドファイル(L)`':　[`${workspace_loc:/easypresets/build.xml}`]
+      - タブ[`JRE`]<br/>
+        ![step2 005jre](screen/step2_005jre.png)
+        - '`Runtime JRE` / `ランタイムJRE`':   別のJRE(P): [`java-11-openjdk-amd64`]
 
     ∘ インポート　「easypresets build.xml」
 
