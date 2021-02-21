@@ -61,42 +61,73 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
     - [`完了`]
 
 「プロジェクト`josm`」の中に「プロジェクト`easypresets`」が入れ子になって作成されます<br/>
-  ![003](screen/step2_003.png)
+![003](screen/step2_003.png)
 
-	∘ Ant buildfile: [~/workspace/josm/plugins/easypresets/build.xml]
-	∘ プロジェクト名: [easypresets]
+- 'Eclipse' -> 「プロジェクト`josm/plugins/easypresets`」を`右クリック` -> [`プロパティ(R)...`]
 
-- project"Easypresets" -> properties
+  - '`Resource` / `リソース`'<br/>
+    ![easypresetsのプロパティ](screen/step2_004.png)
 
-• Resource: ロケーション:	~/workspace/josm/plugins/easypresets
-• ビルダー
-∘ インポート　「easypresets build.xml」
-‣ メイン
-• ビルドファイル　　${workspace_loc:/easypresets/build.xml}
-• 基底ディレクトリ　${workspace_loc:/easypresets}
-‣ JRE
-• [java-11-openjdk-amd64]
-• Javaのビルドパス
-∘ プロジェクト
-‣ [josm]
-∘ ライブラリー
-‣ JRE システムライブラリー[java-11-openjdk-amd64]
-‣ josm/core/dist/josm-custom.jar
-‣ josm/dist/utilsplugin2.jar
+    - 'パス(P)': [`/easypresets`]
 
-• Java コンパイラー
-∘ プロジェクト固有の設定を可能にする: [ON]
-∘ コンパイラー準拠レベル:  [11]
-∘ デフォルトの準拠設定の使用　[OFF]
-∘ 生成された .class ファイルの互換性　[1.8]
-∘ ソースの互換性　[1.8]
+    - 'ロケーション(L)': [`/home/(user)/workspace/josm/plugins/easypresets`]
+
+  - '`ビルダー`': [`新規 antビルダー`]
+    - [`構成の編集`]
+      - タブ[`メイン`]<br/>
+        ![step2 005main](screen/step2_005main.png)
+        - '名前(N)':　[`Ant ビルダー`]
+        - '`Ant buildfile` / `ビルドファイル(L)`':　[`${workspace_loc:/easypresets/build.xml}`]
+      - タブ[`JRE`]<br/>
+        ![step2 005jre](screen/step2_005jre.png)
+        - '`Runtime JRE` / `ランタイムJRE`':   別のJRE(P): [`java-11-openjdk-amd64`]
+
+    ∘ インポート　「easypresets build.xml」
+
+      ‣ メイン
+
+  • ビルドファイル　　${workspace_loc:/easypresets/build.xml}
+
+  • 基底ディレクトリ　${workspace_loc:/easypresets}
+
+    ‣ JRE
+
+  • [java-11-openjdk-amd64]
+
+  • Javaのビルドパス
+
+    ∘ プロジェクト
+
+      ‣ [josm]
+
+    ∘ ライブラリー
+
+      ‣ JRE システムライブラリー[java-11-openjdk-amd64]
+
+      ‣ josm/core/dist/josm-custom.jar
+
+      ‣ josm/dist/utilsplugin2.jar
+
+  • Java コンパイラー
+
+    ∘ プロジェクト固有の設定を可能にする: [ON]
+
+    ∘ コンパイラー準拠レベル:  [11]
+
+    ∘ デフォルトの準拠設定の使用　[OFF]
+
+    ∘ 生成された .class ファイルの互換性　[1.8]
+
+    ∘ ソースの互換性　[1.8]
 
 ### (#) EasyPreset 言語をビルドする
 
 多言語対応用スクリプトをリポジトリに追加しておきました。
 i18n_start.shを実行すると*.javaからテキスト部分を抜き出して*.poを作ってくれるのでそれを編集してからi18n_deploy.shを実行するという流れです。
 READMEにも追記しておきます。
+
 https://github.com/maripo/JOSM_easypresets/blob/pr46/i18n_start.sh
+
 https://github.com/maripo/JOSM_easypresets/blob/pr46/i18n_deploy.sh
 
 • *.javaからテキスト部分を抜き出して*.poを作ってくれる
@@ -116,6 +147,7 @@ https://github.com/maripo/JOSM_easypresets/blob/pr46/i18n_deploy.sh
   ```
 
 • `~/workspace/josm/plugins/easypresets/i18n/*.po` から
+
 • `~/workspace/josm/plugins/easypresets/data/*.lang` が作成される
 
 ### Pluginをビルド
@@ -123,6 +155,7 @@ https://github.com/maripo/JOSM_easypresets/blob/pr46/i18n_deploy.sh
 ＊ Javaのバージョンを `OpenJDK 11` に切り替える
 
 `sudo update-alternatives --config java`
+
 `sudo update-alternatives --config javac`
 
 ```
@@ -139,6 +172,7 @@ cp ~/workspace/josm/dist/easypresets.jar ~/.josm/plugins/
 ```
 
 ∘ `~/workspace/josm/dist/easypresets.jar`
+
 ∘ `~/.josm/plugins/easypresets.jar`
 
 
@@ -146,9 +180,12 @@ cp ~/workspace/josm/dist/easypresets.jar ~/.josm/plugins/
 (1) [easypresets]のビルド（Eclipse編）
 
 • Eclipse --> パッケージ[easypresets]を右クリック
-∘ [プロジェクトのビルド...]
-‣ `~/workspace/josm/dist/easypresets.jar`
-‣ `~/.josm/plugins/easypresets.jar`
+
+  ∘ [プロジェクトのビルド...]
+
+    ‣ `~/workspace/josm/dist/easypresets.jar`
+
+    ‣ `~/.josm/plugins/easypresets.jar`
 
 
 ### [Easypresets.jar]を配置
