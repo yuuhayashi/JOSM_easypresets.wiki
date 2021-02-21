@@ -55,9 +55,14 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
 
 'github'から取得した「フォルダ`easypresets`」を'Eclipse IDE'のプロジェクトとして登録します。
 
-- 'Eclipse' -> 「`ファイル...`」 -> [`ファイルシステムからプロジェクトを開く...`]
+- 'Eclipse' -> 「`ファイル...`」 -> [`ファイルシステムからプロジェクトを開く...`]<br/>
+  ![002](screen/step2_002.png)
+    - インポートソース: [`/home/(user)/workspace/josm/plugins/easypresets`]
+    - [`完了`]
 
-	∘ インポートソース: [`~/workspace/josm/plugins/easypresets`]
+「プロジェクト`josm`」の中に「プロジェクト`easypresets`」が入れ子になって作成されます<br/>
+  ![003](screen/step2_003.png)
+
 	∘ Ant buildfile: [~/workspace/josm/plugins/easypresets/build.xml]
 	∘ プロジェクト名: [easypresets]
 
