@@ -72,7 +72,8 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
 
     - 'ロケーション(L)': [`/home/(user)/workspace/josm/plugins/easypresets`]
 
-  - '`ビルダー`': [`新規 antビルダー`]
+  - '`ビルダー`': [`新規 antビルダー`]<br/>
+    ![step2 005](screen/step2_005.png)
     - [`構成の編集`]
       - タブ[`メイン`]<br/>
         ![step2 005main](screen/step2_005main.png)
@@ -82,43 +83,23 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
         ![step2 005jre](screen/step2_005jre.png)
         - '`Runtime JRE` / `ランタイムJRE`':   別のJRE(P): [`java-11-openjdk-amd64`]
 
-    ∘ インポート　「easypresets build.xml」
+  - '`Java Build Path` / `Javaのビルドパス`'
+    - '`Libraries` / `ライブラリー(L)`'<br/>
+      ![step2_006lib](screen/step2_006lib.png)
+      - '`JARの追加(J)...`': 　[`josm/core/dist/josm-custom.jar`]
+      - '`JARの追加(J)...`': 　[`josm/dist/utilsplugin2.jar`]
+      - '`ライブラリの追加(l)...`':  [`JRE System Library [java-11-openjdk-amd64]`]
+      - '`ライブラリの追加(l)...`':  [`JUnit5`]
 
-      ‣ メイン
+  - Java コンパイラー<br/>
+    ![step2_006cmp](screen/step2_006cmp.png)
+    - '`プロジェクト固有の設定を可能にする`': [`ON`]
+    - '`コンパイラー準拠レベル`':  [`1.8`]
+    - '`デフォルトの準拠設定の使用`':　[`OFF`]
+      - '`生成された .class ファイルの互換性`':  [`1.8`]
+      - '`ソースの互換性`':　[`1.8`]
 
-  • ビルドファイル　　${workspace_loc:/easypresets/build.xml}
 
-  • 基底ディレクトリ　${workspace_loc:/easypresets}
-
-    ‣ JRE
-
-  • [java-11-openjdk-amd64]
-
-  • Javaのビルドパス
-
-    ∘ プロジェクト
-
-      ‣ [josm]
-
-    ∘ ライブラリー
-
-      ‣ JRE システムライブラリー[java-11-openjdk-amd64]
-
-      ‣ josm/core/dist/josm-custom.jar
-
-      ‣ josm/dist/utilsplugin2.jar
-
-  • Java コンパイラー
-
-    ∘ プロジェクト固有の設定を可能にする: [ON]
-
-    ∘ コンパイラー準拠レベル:  [11]
-
-    ∘ デフォルトの準拠設定の使用　[OFF]
-
-    ∘ 生成された .class ファイルの互換性　[1.8]
-
-    ∘ ソースの互換性　[1.8]
 
 ### (#) EasyPreset 言語をビルドする
 
@@ -149,6 +130,7 @@ https://github.com/maripo/JOSM_easypresets/blob/pr46/i18n_deploy.sh
 • `~/workspace/josm/plugins/easypresets/i18n/*.po` から
 
 • `~/workspace/josm/plugins/easypresets/data/*.lang` が作成される
+
 
 ### Pluginをビルド
 
