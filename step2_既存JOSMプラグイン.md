@@ -151,7 +151,7 @@ https://github.com/maripo/JOSM_easypresets/blob/pr46/i18n_deploy.sh
 	```
 	* 2            /usr/lib/jvm/java-11-openjdk-amd64/bin/javac           1111      手動モード
 	```
-	
+
 	```
 	cd ~/workspace/josm/plugins/easypresets
 	ant clean
@@ -167,16 +167,54 @@ https://github.com/maripo/JOSM_easypresets/blob/pr46/i18n_deploy.sh
 
   - → [`プロジェクトのビルド...`]を選択
 
-- フォルダ'`~/workspace/josm/dist/`'に、`easypresets.jar`が生成されます。
+- フォルダ'`~/workspace/josm/dist/`'に、`easypresets.jar`が生成プロジェクト「josm」を右クリック → [デバッグ(D)] → [Javaアプリケーション]されます。
 
 
 ## [easypresets.jar]を配置
+
+![deploy](screen/dev2_deploy.png)<br/>[SRC](screen/dev2_deploy.pu)
 
 - フォルダ'`~/.josm/plugins/`'に、`easypresets.jar`をコピーしてください。
 
 	```
 	cp ~/workspace/josm/dist/easypresets.jar ~/.josm/plugins/
 	```
+
+
+## プラグインの実行
+
+ビルドに成功したらいよいよ実行してみます。
+
+ただ実行しただけではつまらないのでブレークポイントを設定してみます。
+
+プラグインの開始地点にブレークポイントを設定してみます。プラグインの開始地点は`org.openstreetmap.josm.plugins.Plugin`を extend 舌クラスのコンストラクタです。
+「EasyPresets」の場合には、クラス`org.maripo.josm.easypresets.EasyPresetsPlugin` になります。
+
+- コンストラクタ`EasyPresetsPlugin()`の`super(info)`にブレークポイントを設定してみてください。<br/>
+  ![break point](screen/step2_010.png)
+
+- (1) プロジェクト「josm」を右クリック → [デバッグ(D)] → [Javaアプリケーション]
+  ![012](step2_012.png)
+  - '一致する項目(M)': [`MainApplication - org.openstreetmap.josm.gui`]
+  - [OK]
+
+「josm」が起動します
+
+- (2) 「JOSMメニュー」 → 「`プリセット`」 → 「`Preset preferences...`」
+  - [`プラグイン`]<br/>
+    ![プラグイン](step2_014.png)
+    - [`OFF`] '`EasyPresets`:' ... "これはJOSMから提供された`EasyPresets`"
+    - [`ON`] '`easypresets`:' ... "こちらが開発中のプラグイン"
+    - [`OK`]
+  - JOSMを「再起動」する
+  - 「再起動」しても起動されないので、プロジェクト「josm」を右クリック → [デバッグ(D)] → [Javaアプリケーション] を再実行する。
+
+- (3) ブレークポイントで止まります<br/>
+  ![stop](screen/step2_015.png)
+
+ここまでくればあとはなんとかなるでしょう。
+
+では、プログラミングを楽しんでください。
 
 ---------------------------------
 
@@ -188,7 +226,3 @@ Eclipse Checkstyleプラグインのインストールと使い方
 
 Class not found `oauth.signpost.OAuthConsumer`.
 
-
-## 3. Eclipseによる JOSMプラグイン開発環境環境
-
-[次回、いよいよプラグインの開発環境](dev2_既存easypresets)にとりかかる
