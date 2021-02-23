@@ -1,0 +1,23 @@
+@startuml
+node "java 11" as java11 {
+  folder "ユーザホーム" as home {
+	  folder "workspace/josm/" {
+	    folder "plugins/" {
+		    package "easypresets" {
+		      file "build.xml" as build {
+		      }
+		      folder src {
+		      	collections ".java"
+		      }
+		    }
+	    }
+		folder dist {
+		    artifact "easypresets.jar" as jar
+		}
+		build -- ant
+		src -- ant
+		ant -> jar
+      }
+  }
+}
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+cloud "github\nJOSM_easypresets" as repository {
+}
+
+node {
+  folder "ユーザホーム" as home {
+	  folder "workspace/josm/plugins/" {
+	      package "easypresets" {
+	      }
+	      () git -> easypresets
+		  repository -- git
+	  }
+  }
+}
+@enduml

@@ -18,6 +18,8 @@ maripoさまの「[EasyPresets](https://github.com/maripo/JOSM_easypresets)」�
 
 ### (1) プラグインのソースコードを取得する
 
+![git](screen/dev2_git.png)<br/>[SRC](screen/dev2_git.pu)
+
 githubにある「[EasyPresets](https://github.com/maripo/JOSM_easypresets)」を取得します。
 
 何も考えずに、下記コマンドを打つべし
@@ -132,7 +134,13 @@ https://github.com/maripo/JOSM_easypresets/blob/pr46/i18n_deploy.sh
 • `~/workspace/josm/plugins/easypresets/data/*.lang` が作成される
 
 
-### Pluginをビルド
+## JOSMプラグインをビルド
+
+![ant](screen/dev2_ant.png)<br/>[SRC](screen/dev2_ant.pu)
+
+プラグインをビルドして、`easypresets.jar`を生成します。
+
+### (1) JOSMプラグイン[easypresets]のビルド（コマンド編）
 
 ＊ Javaのバージョンを `OpenJDK 11` に切り替える
 
@@ -140,41 +148,35 @@ https://github.com/maripo/JOSM_easypresets/blob/pr46/i18n_deploy.sh
 
 `sudo update-alternatives --config javac`
 
-```
-* 2            /usr/lib/jvm/java-11-openjdk-amd64/bin/javac           1111      手動モード
-```
+	```
+	* 2            /usr/lib/jvm/java-11-openjdk-amd64/bin/javac           1111      手動モード
+	```
+	
+	```
+	cd ~/workspace/josm/plugins/easypresets
+	ant clean
+	ant dist
+	```
 
-(1) [easypresets]のビルド（コマンド編）
-
-```
-cd ~/workspace/josm/plugins/easypresets
-ant clean
-ant dist
-cp ~/workspace/josm/dist/easypresets.jar ~/.josm/plugins/
-```
-
-∘ `~/workspace/josm/dist/easypresets.jar`
-
-∘ `~/.josm/plugins/easypresets.jar`
+  - フォルダ'`~/workspace/josm/dist/`'に、`easypresets.jar`が生成されます。
 
 
+### (2) [easypresets]のビルド（Eclipse編）
 
-(1) [easypresets]のビルド（Eclipse編）
+- 'Eclipse' --> プロジェクト[`josm`]-[`plugins`]-[`easypresets`]を右クリック
 
-• Eclipse --> パッケージ[easypresets]を右クリック
+  - → [`プロジェクトのビルド...`]を選択
 
-  ∘ [プロジェクトのビルド...]
-
-    ‣ `~/workspace/josm/dist/easypresets.jar`
-
-    ‣ `~/.josm/plugins/easypresets.jar`
+- フォルダ'`~/workspace/josm/dist/`'に、`easypresets.jar`が生成されます。
 
 
-### [Easypresets.jar]を配置
+## [easypresets.jar]を配置
 
-```
-cp ~/workspace/josm/dist/EasyPresets.jar ~/.josm/plugins/
-```
+- フォルダ'`~/.josm/plugins/`'に、`easypresets.jar`をコピーしてください。
+
+	```
+	cp ~/workspace/josm/dist/easypresets.jar ~/.josm/plugins/
+	```
 
 ---------------------------------
 

@@ -1,19 +1,33 @@
 @startuml
-cloud "JOSM_easypresets" as repository {
+cloud "github\nJOSM_easypresets" as repository {
 }
 
-node {
-  folder "~/workspace" {
-    package josm {
-      folder "plugins" {
-        folder "easypresets" {
-        }
-      }
-
-	  repository -- git
-	  git -> easypresets
-    }
-  }
-  [java 11]
+node "java 11" as java11 {
+	folder "user home directory" as home {
+		folder "workspace/josm/" {
+			folder "plugins/" {
+				package "easypresets" {
+				  file "build.xml" as build {
+				  }
+				  folder src {
+				  	collections ".java"
+				  }
+				}
+				repository -- git
+				git -> easypresets
+			}
+			folder dist {
+			    artifact "easypresets.jar" as jar
+			}
+			build -- ant
+			src -- ant
+			ant -> jar
+		}
+		folder ".josm/plugins" as dir {
+		    artifact "easypresets.jar" as jar2
+		}
+		deploy -> jar2
+		jar -- deploy : <<copy>>
+	}
 }
 @enduml
