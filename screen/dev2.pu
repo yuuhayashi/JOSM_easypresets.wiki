@@ -9,9 +9,19 @@ node "java 11" as java11 {
 				package "easypresets" {
 				  file "build.xml" as build {
 				  }
-				  folder src {
-				  	collections ".java"
-				  }
+			      folder src {
+			      	collections ".java" as java
+			      }
+			      folder i18n {
+			        collections ".po" as po
+			      }
+			      folder data {
+			        collections ".lang" as lang
+			      }
+			      () i18n_start -> po
+			      java -- i18n_start
+			      () i18n_deploy -> lang
+			      po -- i18n_deploy
 				}
 				repository -- git
 				git -> easypresets
@@ -20,7 +30,8 @@ node "java 11" as java11 {
 			    artifact "easypresets.jar" as jar
 			}
 			build -- ant
-			src -- ant
+			java -- ant
+			lang -- ant
 			ant -> jar
 		}
 		folder ".josm/plugins" as dir {
