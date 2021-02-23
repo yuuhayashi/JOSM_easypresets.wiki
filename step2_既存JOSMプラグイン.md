@@ -103,35 +103,38 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
 
 
 
-### (#) EasyPreset 言語をビルドする
+### (#) EasyPreset 言語変換ファイルを更新する
 
-多言語対応用スクリプトをリポジトリに追加しておきました。
-i18n_start.shを実行すると*.javaからテキスト部分を抜き出して*.poを作ってくれるのでそれを編集してからi18n_deploy.shを実行するという流れです。
-READMEにも追記しておきます。
+![i18n](screen/dev2_i18n.png)<br/>[SRC](screen/dev2_i18n.pu)
 
-https://github.com/maripo/JOSM_easypresets/blob/pr46/i18n_start.sh
+`easypresets`には多言語対応用スクリプトが用意されています。
 
-https://github.com/maripo/JOSM_easypresets/blob/pr46/i18n_deploy.sh
+`i18n_start.sh`を実行すると`src/*.java`からテキスト部分を抜き出して`i18n/*.po`が作成されます。
 
-• *.javaからテキスト部分を抜き出して*.poを作ってくれる
+- `src/*.java` からテキスト部分を抜き出して `i18n/*.po` を作ってくれる
 
   ```
   cd ~/workspace/josm/plugins/easypresets/
   ./i18n_start.sh 
   ```
 
-• `~/workspace/josm/plugins/easypresets/i18n/*.po`を作ってくれるのでそれを編集する
+`i18n/*.po`を編集してください。
 
-`*.lang` を作成
+- `~/workspace/josm/plugins/easypresets/i18n/*.po`を作ってくれるのでそれを編集する
+
+`i18n_deploy.sh`を実行すると、`data/*lang`が作成されます。
+
+- `i18n/*.po` から `data/*.lang` を作成
 
   ```
   cd ~/workspace/josm/plugins/easypresets/
   ./i18n_deploy.sh
   ```
 
-• `~/workspace/josm/plugins/easypresets/i18n/*.po` から
+「参考」
+  - [i18n_start.sh](https://github.com/maripo/JOSM_easypresets/blob/pr46/i18n_start.sh)
 
-• `~/workspace/josm/plugins/easypresets/data/*.lang` が作成される
+  - [i18n_deploy.sh](https://github.com/maripo/JOSM_easypresets/blob/pr46/i18n_deploy.sh)
 
 
 ## JOSMプラグインをビルド
