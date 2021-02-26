@@ -21,16 +21,11 @@ JOSMプラグインの開発方法は「[https://josm.openstreetmap.de/wiki/Deve
 ということで これから*JOSMプラグイン*開発を始めようとする人や、開発再開する人に向けて、同じような苦労をせずにグログラミングを開始できるように JOSMプラグインの開発環境を整備する手順を示す。
 
 
-# ベースJOSMを準備する
+# 事前準備
 
-まずはじめに、JOSMプラグインが動作する「ベースJOSM」をビルドする。
+作業に取り掛かる前に下ごしらえ
 
-![コンポーネント図](screen/dev1_001.png)
-
-
-## 0. 事前準備
-
-* 開発マシンのOSは 「Linux mint 19 (Ubuntu 18.04 bionic)」を使っている。
+* 開発マシンのOSは 「Linux mint 19 (Ubuntu 18.04 bionic)」を使っている
   > JOSMに限らず、OSMの世界はLinuxが標準だ、同じUNIX系の *MacOS* でも問題はないが、*Windows*での開発はおすすめしない
 
 * プロジェクトはホームディレクトリの下に「`workspace`」が作成されているものとして説明する。「`workspace`」が作成されていない場合には作っておいてくれ。
@@ -53,13 +48,17 @@ JOSMプラグインの開発方法は「[https://josm.openstreetmap.de/wiki/Deve
     * `# apt install git`
 
 
-## 1. JOSM 環境
+# 1. ベースJOSMを準備する
+
+まずはじめに、JOSMプラグインが動作する「ベースJOSM」をビルドする。
+
+![コンポーネント図](screen/dev1_001.png)
 
 まずは、JOSMプラグインが動作する基礎部分をつくる。
 
 JOSMのバイナリじゃだめなんだ。ソースからビルドするよ
 
-### (1) JOSM環境取得
+## (1) ベースJOSMのソース取得
 
 JOSMのソースを取得する。JOSMのソースは`svn(Subversion)`で配信されている。
 
@@ -74,7 +73,7 @@ $ svn co https://josm.openstreetmap.de/osmsvn/applications/editors/josm
 * フォルダ`~/workspace/josm` が作成される。
 
 
-### (2) JOSM更新
+## (2) JOSM更新
 
 すでにJOSMのコードを取得済みの場合は最新のコードにアップデートする
 
@@ -84,11 +83,11 @@ $ cd ~/workspace/josm
 $ svn update
 ```
 
-### (3) JOSMのビルド
+## (3) JOSMのビルド
 
 ここで取得した`JOSM`をIDEを使わずにコマンドラインから手動でビルドします。
 
-#### (3-1) Javaのバージョンを `JDK1.8` に切り替える
+### (3-1) Javaのバージョンを `JDK1.8` に切り替える
 
 JOSMは`Java 1.8`以降に対応させなければならないので java1.8でコンパイルします。
 
@@ -99,7 +98,7 @@ JOSMは`Java 1.8`以降に対応させなければならないので java1.8で�
   * 3    /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java    1081  手動モード
   ```
 
-#### (3-2) Josm/coreをビルドする
+### (3-2) Josm/coreをビルドする
 
 ```
 $ cd ~/workspace/josm/core
@@ -113,7 +112,7 @@ Total time: 14 seconds
 `BUILD SUCCESSFUL`が表示されれば成功だ
 
 
-### (4) Eclipseによる JOSMビルド
+## (4) Eclipseによる JOSMビルド
 
 ベースとなる`JOSM`をビルドしたら Eclipseでもビルドできるようにする
 
@@ -131,7 +130,7 @@ Eclipseを起動する前に Javaのバージョンを'Java 11'に戻す
 * Eclipse IDE 2020-12
   * `Eclipse`を起動する
 
-#### (4-1) [JOSM]プロジェクトの作成
+### (4-1) [JOSM]プロジェクトの作成
 
 - 「`~/workspace/jsom/core/build.xml`」 を antプロジェクトとしてインポートする。<br/>
   ![step1 006](screen/step1_006.png)
@@ -156,7 +155,7 @@ Eclipseを起動する前に Javaのバージョンを'Java 11'に戻す
 - プロジェクト[`JOSM`]が作成されます<br/>
   ![step1 010](screen/step1_010.png)
 
-#### (4-2) [JOSM]プロジェクトの設定変更
+### (4-2) [JOSM]プロジェクトの設定変更
 
 作成されたプロジェクト[`josm`]の設定を手作業で修正していきます
 
@@ -185,14 +184,14 @@ Eclipseを起動する前に Javaのバージョンを'Java 11'に戻す
       - '`生成された .class ファイルの互換性`':  [`1.8`]
       - '`ソースの互換性`':　[`1.8`]
 
-#### (4-3) [JOSM]プロジェクトのビルド
+### (4-3) [JOSM]プロジェクトのビルド
 
 * プロジェクト「`josm`」の「`build.xml`」を`右クリック` → [`実行(R)`]
 
 ![screen 1](screen/JOSM_wiki_001.png)
 
 
-### (5) Eclipseから「JOSM」を起動する
+## (5) Eclipseから「JOSM」を起動する
 
 「`josm`」のビルドに成功したら、Eclipseから「`josm`」を起動してみます
 
@@ -213,14 +212,14 @@ Eclipseを起動する前に Javaのバージョンを'Java 11'に戻す
 ![UML](screen/dev2_001.png)
 
 
-## 2-1. 既存JOSMプラグインの取得[easypresets]プロジェクトの作成
+## (1) 既存JOSMプラグインの取得[easypresets]プロジェクトの作成
 
 いきなりJOSMのプラグインの開発を開始するのはハードルが高いので、まづは既存のプリセットを動かしてみます。
 
 ここでは、maripoさまの「[EasyPresets](https://github.com/maripo/JOSM_easypresets)」をサンプルに使わせてもらいます。
 
 
-### (1) プラグインのソースコードを取得する
+### (1-1) プラグインのソースコードを取得する
 
 ![git](screen/dev2_git.png)
 
@@ -257,7 +256,7 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
 		drwxr-xr-x   4 hayashi hayashi  4096  2月 21 11:50 test/
 	```
 
-### (2) プロジェクト[easypresets]のインポート
+### (1-2) プロジェクト[easypresets]のインポート
 
 'github'から取得した「フォルダ`easypresets`」を'Eclipse IDE'のプロジェクトとして登録する
 
@@ -304,7 +303,7 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
       - '`ソースの互換性`':　[`1.8`]
 
 
-### (3) EasyPreset 言語変換ファイルを更新する
+### (1-3) EasyPreset 言語変換ファイルを更新する
 
 '(1)'でソースコードを取得した際にすでにコンパイル済みの「言語変換ファイル(`*.lang`)」も含まれているのでわざわざ更新する必要はないのだが、「日本語化」の手順を示すためにここで「`*.lang`」の更新手順を示す。
 
@@ -340,13 +339,13 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
   - [i18n_deploy.sh](https://github.com/maripo/JOSM_easypresets/blob/pr46/i18n_deploy.sh)
 
 
-## 2-2. JOSMプラグインをビルド
+## (2) JOSMプラグインをビルド
 
 ![ant](screen/dev2_ant.png)
 
 プラグインをビルドして、`easypresets.jar`を生成します。
 
-### (1) JOSMプラグイン[easypresets]のビルド（コマンド編）
+### (2-1) JOSMプラグイン[easypresets]のビルド（コマンド編）
 
 ＊ Javaのバージョンを `OpenJDK 11` に切り替える
 
@@ -367,7 +366,7 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
   - フォルダ'`~/workspace/josm/dist/`'に、`easypresets.jar`が生成される
 
 
-### (2) [easypresets]のビルド（Eclipse編）
+### (2-2) [easypresets]のビルド（Eclipse編）
 
 - 'Eclipse' --> プロジェクト[`josm`]-[`plugins`]-[`easypresets`]を右クリック
 
@@ -376,7 +375,7 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
 - フォルダ'`~/workspace/josm/dist/`'に、`easypresets.jar`が生成される
 
 
-## 2-3. [easypresets.jar]をデプロイ
+## (2) [easypresets.jar]をデプロイ
 
 「JOSM」は`(ユーザホーム)/.josm/plugins/`'にあるプラグインをロードしようとするので、生成された`easypresets.jar`を実行するには、フォルダ'`(ユーザホーム)/.josm/plugins/`'に、`easypresets.jar`を配置する必要がある
 
@@ -389,7 +388,7 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
 	```
 
 
-## 2-4. プラグインの実行
+## (3) プラグインの実行
 
 いよいよ実行してみます。
 
