@@ -1,10 +1,10 @@
-# JOSMプラグイン開発
+# JOSMプラグイン開発環境を整備する
 
-OSMのエディタとして古くから利用されている[JOSM](https://wiki.openstreetmap.org/wiki/JA:JOSM)にはJOSMの機能を強化する[JOSMプラグイン](https://josm.openstreetmap.de/wiki/Ja%3APlugins)というものがあります。
+OSMのエディタとして古くから利用されている[JOSM](https://wiki.openstreetmap.org/wiki/JA:JOSM)にはJOSMの機能を強化する[JOSMプラグイン](https://josm.openstreetmap.de/wiki/Ja%3APlugins)というものがある
 
 JOSMプラグインの開発方法は「[https://josm.openstreetmap.de/wiki/DevelopersGuide/DevelopingPlugins](https://josm.openstreetmap.de/wiki/DevelopersGuide/DevelopingPlugins)」に記載されています。<br/>以上
 
-なのだが、JOSMの「[JOSMプラグイン開発ガイド](https://josm.openstreetmap.de/wiki/DevelopersGuide/DevelopingPlugins)」では「[テンプレート](https://trac.openstreetmap.org/browser/applications/editors/josm/plugins/00_plugin_dir_template)を示すからこれで開発できるだろ」的な書き方になっています。はっきり言って**敷居が高すぎてやる気がうせた**。
+なのだが、JOSMの「[JOSMプラグイン開発ガイド](https://josm.openstreetmap.de/wiki/DevelopersGuide/DevelopingPlugins)」では「[テンプレート](https://trac.openstreetmap.org/browser/applications/editors/josm/plugins/00_plugin_dir_template)を示すからこれで開発できるだろ」的な書き方になっているので、私には**敷居が高すぎて**手に負えなかった
 
 2017年12月に *救世主現る*。 maripoさまの「[JOSMのプラグイン作ろうぜ](https://blog.maripo.org/2017/12/josm-plugin-dev/)」が発表された。これでやっと「*ひょっとしたら日本人の俺でもできるんじゃね？*」って気分になってきた。
 
@@ -14,10 +14,11 @@ JOSMプラグインの開発方法は「[https://josm.openstreetmap.de/wiki/Deve
 * のっけから `svn` でつまづく
 * `ant`が懐かしすぎる
 * 結局 *JOSMプラグイン*のプロジェクトはどこにつくるの？
+* 日本語化したいけどどうすればいいの？
 
 と、*JOSMプラグイン*開発に着手するまでの手順が難しすぎる。(週末プログラマーの私は２ヶ月かかった)
 
-ということで これから*JOSMプラグイン*開発を始めようとする人や、開発再開する人に向けて、同じような苦労をせずにグログラミングを開始できるように JOSMプラグインの開発環境構築手順を示す。
+ということで これから*JOSMプラグイン*開発を始めようとする人や、開発再開する人に向けて、同じような苦労をせずにグログラミングを開始できるように JOSMプラグインの開発環境を整備する手順を示す。
 
 
 # ベースJOSMを準備する
@@ -27,7 +28,7 @@ JOSMプラグインの開発方法は「[https://josm.openstreetmap.de/wiki/Deve
 ![コンポーネント図](screen/dev1_001.png)
 
 
-## 事前準備
+## 0. 事前準備
 
 * 開発マシンのOSは 「Linux mint 19 (Ubuntu 18.04 bionic)」を使っている。
   > JOSMに限らず、OSMの世界はLinuxが標準だ、同じUNIX系の *MacOS* でも問題はないが、*Windows*での開発はおすすめしない
@@ -112,7 +113,7 @@ Total time: 14 seconds
 `BUILD SUCCESSFUL`が表示されれば成功だ
 
 
-## (4) Eclipseによる JOSMビルド
+### (4) Eclipseによる JOSMビルド
 
 ベースとなる`JOSM`をビルドしたら Eclipseでもビルドできるようにする
 
@@ -130,7 +131,7 @@ Eclipseを起動する前に Javaのバージョンを'Java 11'に戻す
 * Eclipse IDE 2020-12
   * `Eclipse`を起動する
 
-### (4-1) [JOSM]プロジェクトの作成
+#### (4-1) [JOSM]プロジェクトの作成
 
 - 「`~/workspace/jsom/core/build.xml`」 を antプロジェクトとしてインポートする。<br/>
   ![step1 006](screen/step1_006.png)
@@ -155,7 +156,7 @@ Eclipseを起動する前に Javaのバージョンを'Java 11'に戻す
 - プロジェクト[`JOSM`]が作成されます<br/>
   ![step1 010](screen/step1_010.png)
 
-### (4-2) [JOSM]プロジェクトの設定変更
+#### (4-2) [JOSM]プロジェクトの設定変更
 
 作成されたプロジェクト[`josm`]の設定を手作業で修正していきます
 
@@ -184,14 +185,14 @@ Eclipseを起動する前に Javaのバージョンを'Java 11'に戻す
       - '`生成された .class ファイルの互換性`':  [`1.8`]
       - '`ソースの互換性`':　[`1.8`]
 
-### (4-3) [JOSM]プロジェクトのビルド
+#### (4-3) [JOSM]プロジェクトのビルド
 
 * プロジェクト「`josm`」の「`build.xml`」を`右クリック` → [`実行(R)`]
 
 ![screen 1](screen/JOSM_wiki_001.png)
 
 
-## (4-4) Eclipseから「JOSM」を起動する
+### (5) Eclipseから「JOSM」を起動する
 
 「`josm`」のビルドに成功したら、Eclipseから「`josm`」を起動してみます
 
