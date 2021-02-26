@@ -2,7 +2,7 @@
 cloud "josm.openstreetmap.de" as repository {
 }
 
-node {
+node java8 {
   folder "~/workspace" {
     folder josm {
       folder "core/dist" {
@@ -12,12 +12,11 @@ node {
       file "build.xml" as build {
       }
       build -- ant
-      ant -> jar
+      () ant -> jar
     }
   }
-  [java8]
 
   repository -- svn
-  svn -> josm
+  () svn -> josm
 }
 @enduml

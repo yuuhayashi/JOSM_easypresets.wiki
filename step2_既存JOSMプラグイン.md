@@ -219,13 +219,3 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
 
 では、プログラミングを楽しんでください。
 
----------------------------------
-
-## Eclipse Checkstyle
-
-Eclipse Checkstyleプラグインのインストールと使い方
-	https://itsakura.com/eclipse-checkstyle
-
-
-Class not found `oauth.signpost.OAuthConsumer`.
-
