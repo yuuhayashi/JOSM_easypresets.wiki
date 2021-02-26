@@ -2,16 +2,11 @@
 
 OSMのエディタとして古くから利用されている[JOSM](https://wiki.openstreetmap.org/wiki/JA:JOSM)にはJOSMの機能を強化する[JOSMプラグイン](https://josm.openstreetmap.de/wiki/Ja%3APlugins)というものがあります。
 
-ここでは、[JOSMプラグイン](https://josm.openstreetmap.de/wiki/Ja%3APlugins)の開発環境の準備手順を記録します。
-
 JOSMプラグインの開発方法は「[https://josm.openstreetmap.de/wiki/DevelopersGuide/DevelopingPlugins](https://josm.openstreetmap.de/wiki/DevelopersGuide/DevelopingPlugins)」に記載されています。<br/>以上
 
-JOSMの「[JOSMプラグイン開発ガイド](https://josm.openstreetmap.de/wiki/DevelopersGuide/DevelopingPlugins)」では「[テンプレート](https://trac.openstreetmap.org/browser/applications/editors/josm/plugins/00_plugin_dir_template)を示すからこれで開発できるだろ」的な書き方になっています。はっきり言って**敷居が高すぎてやる気がうせる**
+なのだが、JOSMの「[JOSMプラグイン開発ガイド](https://josm.openstreetmap.de/wiki/DevelopersGuide/DevelopingPlugins)」では「[テンプレート](https://trac.openstreetmap.org/browser/applications/editors/josm/plugins/00_plugin_dir_template)を示すからこれで開発できるだろ」的な書き方になっています。はっきり言って**敷居が高すぎてやる気がうせた**。
 
-2017年12月に *救世主現る*
-
-maripoさまの「[JOSMのプラグイン作ろうぜ](https://blog.maripo.org/2017/12/josm-plugin-dev/)」が発表された。
-これでやっと「*ひょっとしたら日本人の俺でもできるんじゃね？*」って気分になってきた。
+2017年12月に *救世主現る*。 maripoさまの「[JOSMのプラグイン作ろうぜ](https://blog.maripo.org/2017/12/josm-plugin-dev/)」が発表された。これでやっと「*ひょっとしたら日本人の俺でもできるんじゃね？*」って気分になってきた。
 
 だがしかし、気分だけではどうにもならず、肝心のプログラミングを開始する前の開発環境の準備段階で「DevelopingPlugins」こづらされた。
 
@@ -22,28 +17,19 @@ maripoさまの「[JOSMのプラグイン作ろうぜ](https://blog.maripo.org/2
 
 と、*JOSMプラグイン*開発に着手するまでの手順が難しすぎる。(週末プログラマーの私は２ヶ月かかった)
 
-ということで これから*JOSMプラグイン*開発を始めようとする人や、開発再開する人に向けて 2021年度版の開発手順の記録を示す。
-
-
-## JOSMプラグイン開発への道
-
-* 1. [ベースJOSMの準備](step1_JOSMbase)
-
-* 2. [既存プラグインを動かしてみる](step2_既存JOSMプラグイン)
+ということで これから*JOSMプラグイン*開発を始めようとする人や、開発再開する人に向けて、同じような苦労をせずにグログラミングを開始できるように JOSMプラグインの開発環境構築手順を示す。
 
 
 # ベースJOSMを準備する
 
-これから*JOSMプラグイン*開発を始めようとする人や、開発再開する人に向けて 2021年度版の開発手順の記録を示す。
-
 まずはじめに、JOSMプラグインが動作する「ベースJOSM」をビルドする。
 
-![コンポーネント図](screen/dev1_001.png)<br/>[pu](screen/dev1.pu)
+![コンポーネント図](screen/dev1_001.png)
 
 
 ## 事前準備
 
-* 開発マシンのOSは 「Linux mint 19 (Ubuntu 18.04 bionic)」
+* 開発マシンのOSは 「Linux mint 19 (Ubuntu 18.04 bionic)」を使っている。
   > JOSMに限らず、OSMの世界はLinuxが標準だ、同じUNIX系の *MacOS* でも問題はないが、*Windows*での開発はおすすめしない
 
 * プロジェクトはホームディレクトリの下に「`workspace`」が作成されているものとして説明する。「`workspace`」が作成されていない場合には作っておいてくれ。
@@ -57,7 +43,7 @@ maripoさまの「[JOSMのプラグイン作ろうぜ](https://blog.maripo.org/2
 * IDEには *Eclipse* を使うぞ
   * `eclipse IDE`
     * 「Eclipse」は各自でインストールしておいてくれ
-  > わたしはJOSMのために10年以上愛用してきた *netbeans* から *eclipse* に転んだ...
+  > わたしはJOSMプラグインをいじるために、10年以上愛用してきた *netbeans* から *eclipse* に転んだ...
 
 * その他、下記もインストールしておいてくれ
   * 「`svn`」
@@ -125,13 +111,14 @@ Total time: 14 seconds
 
 `BUILD SUCCESSFUL`が表示されれば成功だ
 
-## 2. Eclipseによる JOSMビルド
+
+## (4) Eclipseによる JOSMビルド
 
 ベースとなる`JOSM`をビルドしたら Eclipseでもビルドできるようにする
 
-JOSMの公式Wikiには「Eclipse」での開発方法が記載されているので、ここでも素直に「Eclipse」を使う。なお、スクリーンショットの記述が英語版だったり日本語版だったりするが気にしないでくれ。とにかく様々な方法を試した結果に行き着いた記録なのでだ。
+JOSMの公式Wikiには「Eclipse」での開発方法が記載されているので、ここでも素直に「Eclipse」を使う。
 
-Eclipseを起動する前に Javaのバージョンを戻す
+Eclipseを起動する前に Javaのバージョンを'Java 11'に戻す
 
 * `sudo update-alternatives --config java`
 * `sudo update-alternatives --config javac`
@@ -143,7 +130,7 @@ Eclipseを起動する前に Javaのバージョンを戻す
 * Eclipse IDE 2020-12
   * `Eclipse`を起動する
 
-### (1) [JOSM]プロジェクトの作成
+### (4-1) [JOSM]プロジェクトの作成
 
 - 「`~/workspace/jsom/core/build.xml`」 を antプロジェクトとしてインポートする。<br/>
   ![step1 006](screen/step1_006.png)
@@ -168,7 +155,7 @@ Eclipseを起動する前に Javaのバージョンを戻す
 - プロジェクト[`JOSM`]が作成されます<br/>
   ![step1 010](screen/step1_010.png)
 
-### (2) [JOSM]プロジェクトの設定変更
+### (4-2) [JOSM]プロジェクトの設定変更
 
 作成されたプロジェクト[`josm`]の設定を手作業で修正していきます
 
@@ -189,7 +176,6 @@ Eclipseを起動する前に Javaのバージョンを戻す
       - '`JARの追加(J)...`': 　[`josm/core/dist/josm-custom.jar`]
       - '`ライブラリの追加(l)...`':  [`JRE System Library [java-11-openjdk-amd64]`]
       - '`ライブラリの追加(l)...`':  [`JUnit5`]
-      - '???': [`Persisted container[org.apache.ivyde.eclipse.cpcontainer.IVYDE_CONTAINER/?project=JOSM&ivyXmlPath=ivy.xml&confs=*&ivySettingsPath=ivysettings.xml&loadSettingsOnDemand=false&ivyUserDir=&propertyFiles=]`] ... (此の設定の意味は理解していません。設定しなくても動きます)
   - Java コンパイラー<br/>
     ![step1_013cmp](screen/step1_013cmp.png)
     - '`プロジェクト固有の設定を可能にする`': [`ON`]
@@ -198,14 +184,14 @@ Eclipseを起動する前に Javaのバージョンを戻す
       - '`生成された .class ファイルの互換性`':  [`1.8`]
       - '`ソースの互換性`':　[`1.8`]
 
-### (3) [JOSM]プロジェクトのビルド
+### (4-3) [JOSM]プロジェクトのビルド
 
 * プロジェクト「`josm`」の「`build.xml`」を`右クリック` → [`実行(R)`]
 
 ![screen 1](screen/JOSM_wiki_001.png)
 
 
-## 3. Eclipseから「JOSM」を起動する
+## (4-4) Eclipseから「JOSM」を起動する
 
 「`josm`」のビルドに成功したら、Eclipseから「`josm`」を起動してみます
 
@@ -213,43 +199,33 @@ Eclipseを起動する前に Javaのバージョンを戻す
 
 - 「`MainApplication - org.openstreetmap.josm.gui`」を選択<br/>![MainApplication](screen/dev1_005.png)
 
-- JOSMが起動するまでケッコウ時間がかかります。（１分ぐらい）
+- 初回は、JOSMが起動するまでケッコウ時間がかかります。（１分ぐらい）
 
   ![MainApplication](screen/dev1_002.png)
 
 
-## Next
 
-[次回、いよいよプラグインの開発環境](dev2_既存easypresets)にとりかかる
+# 2. JOSMプラグインの開発環境を整備する
 
+ここからは「JOSMプラグイン」を「デバッグモード」で実行できるように環境整備していくよ。
 
----------------------
-
-# 既存JOSMプラグインを動かしてみる
-
-[前回](step1_JOSMbase)からの続き、
-
-[前回](step1_JOSMbase)は、「JOSM」を「Eclipse IDE」から実行させるところまでできた。
-
-今回は、「JOSMプラグイン」を「デバッグモード」で実行する。
-
-![UML](screen/dev2_001.png)<br/>[SRC](screen/dev2.pu)
+![UML](screen/dev2_001.png)
 
 
-## 既存JOSMプラグインの取得[easypresets]プロジェクトの作成
+## 2-1. 既存JOSMプラグインの取得[easypresets]プロジェクトの作成
 
 いきなりJOSMのプラグインの開発を開始するのはハードルが高いので、まづは既存のプリセットを動かしてみます。
 
-maripoさまの「[EasyPresets](https://github.com/maripo/JOSM_easypresets)」をサンプルに使わせてもらいます。
+ここでは、maripoさまの「[EasyPresets](https://github.com/maripo/JOSM_easypresets)」をサンプルに使わせてもらいます。
 
 
 ### (1) プラグインのソースコードを取得する
 
-![git](screen/dev2_git.png)<br/>[SRC](screen/dev2_git.pu)
+![git](screen/dev2_git.png)
 
 githubにある「[EasyPresets](https://github.com/maripo/JOSM_easypresets)」を取得します。
 
-何も考えずに、下記コマンドを打つべし
+下記コマンドを打つべし
 
 ```
 $ cd ~/workspace/josm/plugins
@@ -282,23 +258,21 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
 
 ### (2) プロジェクト[easypresets]のインポート
 
-'github'から取得した「フォルダ`easypresets`」を'Eclipse IDE'のプロジェクトとして登録します。
+'github'から取得した「フォルダ`easypresets`」を'Eclipse IDE'のプロジェクトとして登録する
 
 - 'Eclipse' -> 「`ファイル...`」 -> [`ファイルシステムからプロジェクトを開く...`]<br/>
   ![002](screen/step2_002.png)
     - インポートソース: [`/home/(user)/workspace/josm/plugins/easypresets`]
     - [`完了`]
 
-「プロジェクト`josm`」の中に「プロジェクト`easypresets`」が入れ子になって作成されます<br/>
+「プロジェクト`josm`」の中に「プロジェクト`easypresets`」が入れ子になって作成される<br/>
 ![003](screen/step2_003.png)
 
 - 'Eclipse' -> 「プロジェクト`josm/plugins/easypresets`」を`右クリック` -> [`プロパティ(R)...`]
 
   - '`Resource` / `リソース`'<br/>
     ![easypresetsのプロパティ](screen/step2_004.png)
-
     - 'パス(P)': [`/easypresets`]
-
     - 'ロケーション(L)': [`/home/(user)/workspace/josm/plugins/easypresets`]
 
   - '`ビルダー`': [`新規 antビルダー`]<br/>
@@ -329,10 +303,11 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
       - '`ソースの互換性`':　[`1.8`]
 
 
+### (3) EasyPreset 言語変換ファイルを更新する
 
-### (#) EasyPreset 言語変換ファイルを更新する
+'(1)'でソースコードを取得した際にすでにコンパイル済みの「言語変換ファイル(`*.lang`)」も含まれているのでわざわざ更新する必要はないのだが、「日本語化」の手順を示すためにここで「`*.lang`」の更新手順を示す。
 
-![i18n](screen/dev2_i18n.png)<br/>[SRC](screen/dev2_i18n.pu)
+![i18n](screen/dev2_i18n.png)
 
 `easypresets`には多言語対応用スクリプトが用意されています。
 
@@ -364,9 +339,9 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
   - [i18n_deploy.sh](https://github.com/maripo/JOSM_easypresets/blob/pr46/i18n_deploy.sh)
 
 
-## JOSMプラグインをビルド
+## 2-2. JOSMプラグインをビルド
 
-![ant](screen/dev2_ant.png)<br/>[SRC](screen/dev2_ant.pu)
+![ant](screen/dev2_ant.png)
 
 プラグインをビルドして、`easypresets.jar`を生成します。
 
@@ -388,7 +363,7 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
 	ant dist
 	```
 
-  - フォルダ'`~/workspace/josm/dist/`'に、`easypresets.jar`が生成されます。
+  - フォルダ'`~/workspace/josm/dist/`'に、`easypresets.jar`が生成される
 
 
 ### (2) [easypresets]のビルド（Eclipse編）
@@ -397,12 +372,14 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
 
   - → [`プロジェクトのビルド...`]を選択
 
-- フォルダ'`~/workspace/josm/dist/`'に、`easypresets.jar`が生成プロジェクト「josm」を右クリック → [デバッグ(D)] → [Javaアプリケーション]されます。
+- フォルダ'`~/workspace/josm/dist/`'に、`easypresets.jar`が生成される
 
 
-## [easypresets.jar]を配置
+## 2-3. [easypresets.jar]をデプロイ
 
-![deploy](screen/dev2_deploy.png)<br/>[SRC](screen/dev2_deploy.pu)
+「JOSM」は`(ユーザホーム)/.josm/plugins/`'にあるプラグインをロードしようとするので、生成された`easypresets.jar`を実行するには、フォルダ'`(ユーザホーム)/.josm/plugins/`'に、`easypresets.jar`を配置する必要がある
+
+![deploy](screen/dev2_deploy.png)
 
 - フォルダ'`~/.josm/plugins/`'に、`easypresets.jar`をコピーしてください。
 
@@ -411,16 +388,17 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
 	```
 
 
-## プラグインの実行
+## 2-4. プラグインの実行
 
-ビルドに成功したらいよいよ実行してみます。
+いよいよ実行してみます。
 
-ただ実行しただけではつまらないのでブレークポイントを設定してみます。
+ただ実行しただけではつまらないのでブレークポイントを設定してみる
 
-プラグインの開始地点にブレークポイントを設定してみます。プラグインの開始地点は`org.openstreetmap.josm.plugins.Plugin`を extend 舌クラスのコンストラクタです。
-「EasyPresets」の場合には、クラス`org.maripo.josm.easypresets.EasyPresetsPlugin` になります。
+プラグインの開始地点にブレークポイントを設定してみます。プラグインの開始地点は`org.openstreetmap.josm.plugins.Plugin`を extend したクラスのコンストラクタだから、
 
-- コンストラクタ`EasyPresetsPlugin()`の`super(info)`にブレークポイントを設定してみてください。<br/>
+「EasyPresets」の場合には、クラス`org.maripo.josm.easypresets.EasyPresetsPlugin` になる
+
+- コンストラクタ`EasyPresetsPlugin()`の`super(info)`にブレークポイントを設定してみる<br/>
   ![break point](screen/step2_010.png)
 
 - (1) プロジェクト「josm」を右クリック → [デバッグ(D)] → [Javaアプリケーション]
@@ -428,13 +406,13 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
   - '一致する項目(M)': [`MainApplication - org.openstreetmap.josm.gui`]
   - [OK]
 
-「josm」が起動します
+「josm」が起動する
 
 - (2) 「JOSMメニュー」 → 「`プリセット`」 → 「`Preset preferences...`」
   - [`プラグイン`]<br/>
     ![プラグイン](step2_014.png)
-    - [`OFF`] '`EasyPresets`:' ... "これはJOSMから提供された`EasyPresets`"
-    - [`ON`] '`easypresets`:' ... "こちらが開発中のプラグイン"
+    - [`OFF`] '`EasyPresets`:' ... "これはJOSMから提供された公式`EasyPresets`プラグイン"
+    - [`ON`] '`easypresets`:' ... "こちらが開発中の`EasyPresets`プラグイン"
     - [`OK`]
   - JOSMを「再起動」する
   - 「再起動」しても起動されないので、プロジェクト「josm」を右クリック → [デバッグ(D)] → [Javaアプリケーション] を再実行する。
@@ -442,22 +420,8 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
 - (3) ブレークポイントで止まります<br/>
   ![stop](screen/step2_015.png)
 
+ブレークポイントで止まりましたか？
+
 ここまでくればあとはなんとかなるでしょう。
 
-では、プログラミングを楽しんでください。
-
-
----------------------------------
-
-## Eclipse Checkstyle
-
-Eclipse Checkstyleプラグインのインストールと使い方
-	https://itsakura.com/eclipse-checkstyle
-
-
-Class not found `oauth.signpost.OAuthConsumer`.
-
-
-## 3. Eclipseによる JOSMプラグイン開発環境環境
-
-[次回、いよいよプラグインの開発環境](dev2_既存easypresets)にとりかかる
+では、エンジョイ・プログラミング！！
