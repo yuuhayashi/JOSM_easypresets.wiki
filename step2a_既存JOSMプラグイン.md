@@ -139,13 +139,13 @@ Eclipseを起動する前に Javaのバージョンを'Java 11'に戻す
   - 'ウィザードを選択'<br/>
     ![step1 007](screen/step1_007.png)
     - [`Java Project from Existing Ant Buildfile` / `既存 Ant ビルドファイルからの Java プロジェクト`]
-    - [`次へ >`]
+    - [`次へ(N) >`]
     
   - 'Ant ビルドファイルからの Java プロジェクト作成'<br/>
     ![step1 008](screen/step1_008.png)
     - '`Antビルドファイル(A)`': [`~/workspace/josm/core/build.xml`]
     - '`プロジェクトの定義に使用するJavac宣言を選択(S)`': [`< >ターゲット"compile"に"javac"タスクが見つかりました`]
-    - [`完了`]
+    - [`完了(F)`]
 
   - 'プロジェクト作成でエラーが発生しました'<br/>
     ![step1 009](screen/step1_009err.png)
@@ -167,15 +167,19 @@ Eclipseを起動する前に Javaのバージョンを'Java 11'に戻す
       - タブ[`メイン`]<br/>
         ![step1 012main](screen/step1_012main.png)
         - '`Ant buildfile` / `ビルドファイル(L)`':　[`${workspace_loc:/josm/core/build.xml}`]
+        - [`適用(Y)`]
       - タブ[`JRE`]<br/>
         ![step1 012jre](screen/step1_012jre.png)
-        - '`Runtime JRE` / `ランタイムJRE`':   別のJRE(P): [`java-8-openjdk-amd64`]
+        - '`Runtime JRE` / `ランタイムJRE`':
+          - 別のJRE(P): [`java-8-openjdk-amd64`]
+        - [`適用(Y)`]
   - '`Java Build Path` / `Javaのビルドパス`'
     - '`Libraries` / `ライブラリー(L)`'<br/>
       ![step1_013lib](screen/step1_013lib.png)
       - '`JARの追加(J)...`': 　[`josm/core/dist/josm-custom.jar`]
       - '`ライブラリの追加(l)...`':  [`JRE System Library [java-11-openjdk-amd64]`]
       - '`ライブラリの追加(l)...`':  [`JUnit5`]
+      - [`適用(A)`]
   - Java コンパイラー<br/>
     ![step1_013cmp](screen/step1_013cmp.png)
     - '`プロジェクト固有の設定を可能にする`': [`ON`]
@@ -183,6 +187,7 @@ Eclipseを起動する前に Javaのバージョンを'Java 11'に戻す
     - '`デフォルトの準拠設定の使用`':　[`OFF`]
       - '`生成された .class ファイルの互換性`':  [`1.8`]
       - '`ソースの互換性`':　[`1.8`]
+    - [`適用(A)`]
 
 ### (4-3) [JOSM]プロジェクトのビルド
 
@@ -263,7 +268,7 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
 - 'Eclipse' -> 「`ファイル...`」 -> [`ファイルシステムからプロジェクトを開く...`]<br/>
   ![002](screen/step2_002.png)
     - インポートソース: [`/home/(user)/workspace/josm/plugins/easypresets`]
-    - [`完了`]
+    - [`完了(F)`]
 
 「プロジェクト`josm`」の中に「プロジェクト`easypresets`」が入れ子になって作成される<br/>
 ![003](screen/step2_003.png)
@@ -274,6 +279,7 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
     ![easypresetsのプロパティ](screen/step2_004.png)
     - 'パス(P)': [`/easypresets`]
     - 'ロケーション(L)': [`/home/(user)/workspace/josm/plugins/easypresets`]
+    - [`適用(A)`]
 
   - '`ビルダー`': [`新規 antビルダー`]<br/>
     ![step2 005](screen/step2_005.png)
@@ -284,7 +290,8 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
         - '`Ant buildfile` / `ビルドファイル(L)`':　[`${workspace_loc:/easypresets/build.xml}`]
       - タブ[`JRE`]<br/>
         ![step2 005jre](screen/step2_005jre.png)
-        - '`Runtime JRE` / `ランタイムJRE`':   別のJRE(P): [`java-11-openjdk-amd64`]
+        - '`Runtime JRE` / `ランタイムJRE`':
+          - 別のJRE(P): [`java-11-openjdk-amd64`]
 
   - '`Java Build Path` / `Javaのビルドパス`'
     - '`Libraries` / `ライブラリー(L)`'<br/>
@@ -353,15 +360,15 @@ $ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
 
 `sudo update-alternatives --config javac`
 
-	```
-	* 2            /usr/lib/jvm/java-11-openjdk-amd64/bin/javac           1111      手動モード
-	```
+```
+* 2            /usr/lib/jvm/java-11-openjdk-amd64/bin/javac           1111      手動モード
+```
 
-	```
-	cd ~/workspace/josm/plugins/easypresets
-	ant clean
-	ant dist
-	```
+```
+cd ~/workspace/josm/plugins/easypresets
+ant clean
+ant dist
+```
 
   - フォルダ'`~/workspace/josm/dist/`'に、`easypresets.jar`が生成される
 

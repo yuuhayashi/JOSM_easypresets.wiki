@@ -7,18 +7,11 @@ node "java 11" as java11 {
 		      folder src {
 		      	collections ".java" as java
 		      }
-		      folder i18n {
-		        collections ".po" as po
-		      }
 		      folder data {
 		        collections ".lang" as lang
 		      }
 		      file "build.xml" as build {
 		      }
-		      () i18n_start -> po
-		      java -- i18n_start
-		      () i18n_deploy -> lang
-		      po -- i18n_deploy
 		    }
 	    }
 		folder dist {
