@@ -234,7 +234,7 @@ githubにある「[EasyPresets](https://github.com/maripo/JOSM_easypresets)」�
 ```
 $ cd ~/workspace/josm/plugins
 
-$ git clone https://github.com/yuuhayashi/JOSM_easypresets.git easypresets
+$ git clone https://github.com/maripo/JOSM_easypresets.git easypresets
 ```
 
 - 「プロジェクト`josm`」の「フォルダ`plugins`」に「フォルダ`easypresets`」が作成される
